@@ -25,7 +25,9 @@ Inti permainan memakai versi lokal: `GameManager` (uang, hari, fase, target, sim
 TitleScreen → Rumah
 Rumah  ─pintu kiri/kanan→ Home (halaman) ─food truck→ City (kota)
 City   ─lapak pasar (pagi saja)→ Pasar ─Selesai Belanja→ City
-City   ─food truck: Mulai Bekerja (siang/malam)→ FoodTruck → Rumah / Rekap
+City   ─food truck: Mulai Bekerja (siang/malam)→ FoodTruck
+FoodTruck ─selesai servis siang→ City (malam, di samping food truck)
+FoodTruck ─selesai servis malam→ Rekap → Rumah (hari berikutnya)
 City   ─food truck: Pulang→ Home ─pintu rumah→ Rumah
 ```
 
@@ -35,6 +37,7 @@ City   ─food truck: Pulang→ Home ─pintu rumah→ Rumah
 - Stok bahan dan buku resep: hanya versi lokal yang dipakai. Bar stok lokal tampil juga di Home dan City, dan tombol **B** (atau Tab) di kedua scene itu membuka buku resep lokal (isinya sama dengan buku di ruang tamu Rumah).
 - Stok bahan versi Parhan (`PantryInventory`, id seperti `BEEF`, `RICE`), tokonya, dan buku resepnya hanya dipakai dapur versi Parhan (Inside-FoodTruck, Kitchen-POV), yang tidak ada di alur utama.
 - Panel versi lokal (buku resep, dialog, menu jeda) ikut menghentikan pemain versi kota lewat `GameplayInputLock`.
+- Home dan City diberi lapisan warna per fase (`TintFase`): pagi bening, siang-sore jingga tipis, malam gelap kebiruan.
 - Papan "PASAR"/"TRUK" di Rumah masih gambar lama.
 
 ## About

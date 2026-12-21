@@ -1098,12 +1098,19 @@ namespace RollingKitchen
             summaryPanel.SetActive(true);
         }
 
+        [Header("Setelah servis siang-sore")]
+        [Tooltip("Scene setelah servis siang-sore. City = food truck masih di kota, siap servis malam atau pulang.")]
+        [SerializeField] private GameScene sceneSetelahSiang = GameScene.City;
+        [Tooltip("Id PlayerSpawnPoint di scene tujuan (kosong = posisi bawaan scene).")]
+        [SerializeField] private string spawnSetelahSiang = "CityFoodTruck";
+
         private void Continue()
         {
             // Setelah malam: hari berakhir (AdvancePhase memanggil EndDay) lalu ke Rekap.
-            // Setelah siang-sore: maju ke Malam dan kembali ke Rumah.
+            // Setelah siang-sore: maju ke Malam dan kembali ke kota, di samping food truck.
             gm.AdvancePhase();
-            SceneLoader.Load(night ? GameScene.Rekap : GameScene.Rumah);
+            if (night) SceneLoader.Load(GameScene.Rekap);
+            else SceneLoader.Load(sceneSetelahSiang, spawnSetelahSiang);
         }
 
         // ---------------- Pesanan berbobot karakter ----------------
