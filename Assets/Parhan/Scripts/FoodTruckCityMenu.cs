@@ -96,7 +96,7 @@ public class FoodTruckCityMenu : PlayerInteractZone2D
         if (menuOpen && !awaitingConfirm && !GamePause.IsPaused && !ConfirmationModal.AnyOpen
             && Time.frameCount != ConfirmationModal.LastClosedFrame
             && Time.frameCount != menuOpenedFrame
-            && Input.GetKeyDown(closeMenuKey))
+            && ParhanInput.GetKeyDown(closeMenuKey))
         {
             CloseMenu();
         }
@@ -124,6 +124,7 @@ public class FoodTruckCityMenu : PlayerInteractZone2D
         choicePanel.transform.SetAsLastSibling();
         UIGuard.ClearSelection();
         GameplayInputLock.Lock(this);
+        RollingKitchen.AudioManager.Play(RollingKitchen.Sfx.BukaTutupMenu); // suara menu versi lokal
         onMenuOpened?.Invoke();
     }
 
@@ -136,6 +137,7 @@ public class FoodTruckCityMenu : PlayerInteractZone2D
         choicePanel.SetActive(false);
         GameplayInputLock.Unlock(this);
         ArmCooldown();
+        RollingKitchen.AudioManager.Play(RollingKitchen.Sfx.BukaTutupMenu);
         onMenuClosed?.Invoke();
     }
 

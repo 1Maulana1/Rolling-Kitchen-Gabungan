@@ -187,14 +187,14 @@ namespace RollingKitchenParhan.Cooking
             if (recipeBook != null && recipeBook.IsOpen) return; // the book owns the keyboard while open
             if (resultOpen)
             {
-                if (Input.GetKeyDown(serveKey) || Input.GetKeyDown(KeyCode.KeypadEnter)) Serve();
+                if (ParhanInput.GetKeyDown(serveKey) || ParhanInput.GetKeyDown(KeyCode.KeypadEnter)) Serve();
                 return;
             }
             if (busy) return;
-            if (Input.GetKeyDown(cookKey)) CookSelected();
-            else if (Input.GetKeyDown(discardKey)) DiscardSelected();
-            else if (Input.GetKeyDown(modeKey)) ToggleMode();
-            else if (Input.GetKeyDown(restockKey) && state != null)
+            if (ParhanInput.GetKeyDown(cookKey)) CookSelected();
+            else if (ParhanInput.GetKeyDown(discardKey)) DiscardSelected();
+            else if (ParhanInput.GetKeyDown(modeKey)) ToggleMode();
+            else if (ParhanInput.GetKeyDown(restockKey) && state != null)
             {
                 state.Restock();
                 ShowStatus("Stok bahan diisi ulang (prototype).", false);
@@ -493,7 +493,7 @@ namespace RollingKitchenParhan.Cooking
         private void MoveTooltip()
         {
             var parent = tooltip.parent as RectTransform;
-            if (RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, Input.mousePosition, null, out Vector2 local))
+            if (RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, ParhanInput.mousePosition, null, out Vector2 local))
                 tooltip.localPosition = local + tooltipOffset;
         }
 

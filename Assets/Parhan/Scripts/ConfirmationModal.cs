@@ -141,7 +141,7 @@ public class ConfirmationModal : MonoBehaviour
             Time.timeScale = 0f;
         }
 
-        PlaySfx(openSfx, openVolume);
+        PlaySfx(openSfx, openVolume, RollingKitchen.Sfx.BukaTutupMenu);
         onOpened?.Invoke();
         return true;
     }
@@ -162,10 +162,10 @@ public class ConfirmationModal : MonoBehaviour
     {
         if (!IsOpen || Time.frameCount == openedFrame) return;   // ignore the key press that opened it
 
-        if (Input.GetKeyDown(cancelKey)) { Cancel(); return; }
+        if (ParhanInput.GetKeyDown(cancelKey)) { Cancel(); return; }
         foreach (KeyCode key in confirmKeys)
         {
-            if (Input.GetKeyDown(key)) { Confirm(); return; }
+            if (ParhanInput.GetKeyDown(key)) { Confirm(); return; }
         }
     }
 
@@ -174,7 +174,7 @@ public class ConfirmationModal : MonoBehaviour
         if (!IsOpen || SceneTransition.IsLoading) return;   // second click / key is ignored
 
         Action callback = yes ? pendingYes : pendingNo;
-        PlaySfx(yes ? confirmSfx : cancelSfx, yes ? confirmVolume : cancelVolume);
+        PlaySfx(yes ? confirmSfx : cancelSfx, yes ? confirmVolume : cancelVolume, yes ? RollingKitchen.Sfx.Klik : RollingKitchen.Sfx.BukaTutupMenu);
         Close();
         callback?.Invoke();
     }
@@ -194,9 +194,11 @@ public class ConfirmationModal : MonoBehaviour
         onClosed?.Invoke();
     }
 
-    private void PlaySfx(AudioClip clip, float volume)
+    // Proyek gabungan: tanpa klip sendiri, pakai suara menu versi lokal (ikut volume Efek di Options).
+    private void PlaySfx(AudioClip clip, float volume, RollingKitchen.Sfx fallback)
     {
-        if (sfxSource != null && clip != null) sfxSource.PlayOneShot(clip, volume);
+        if (sfxSource != null && sfxSource.isActiveAndEnabled && clip != null) sfxSource.PlayOneShot(clip, volume);
+        else RollingKitchen.AudioManager.Play(fallback);
     }
 
     private static void SetLabel(Text legacy, TMP_Text tmp, string value)

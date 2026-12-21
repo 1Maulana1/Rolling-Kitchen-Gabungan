@@ -16,17 +16,23 @@ namespace RollingKitchen
 
         private const string KeyBgm = "rk_bgm", KeySfx = "rk_sfx", KeyText = "rk_textScale";
 
+        /// <summary>Dipanggil setiap volume musik atau efek berubah (dipakai suara versi kota).</summary>
+        public static event System.Action VolumeChanged;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetVolumeEvent() => VolumeChanged = null;
+
         public static float BgmVolume
         {
             get => PlayerPrefs.GetFloat(KeyBgm, 0.8f);
-            set { PlayerPrefs.SetFloat(KeyBgm, Mathf.Clamp01(value)); PlayerPrefs.Save(); }
+            set { PlayerPrefs.SetFloat(KeyBgm, Mathf.Clamp01(value)); PlayerPrefs.Save(); VolumeChanged?.Invoke(); }
         }
 
         /// <summary>Volume efek suara dan suasana (AudioManager membaca nilai ini).</summary>
         public static float SfxVolume
         {
             get => PlayerPrefs.GetFloat(KeySfx, 0.8f);
-            set { PlayerPrefs.SetFloat(KeySfx, Mathf.Clamp01(value)); PlayerPrefs.Save(); }
+            set { PlayerPrefs.SetFloat(KeySfx, Mathf.Clamp01(value)); PlayerPrefs.Save(); VolumeChanged?.Invoke(); }
         }
 
         public static int TextScaleIndex

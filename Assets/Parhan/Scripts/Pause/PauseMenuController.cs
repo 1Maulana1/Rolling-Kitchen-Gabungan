@@ -106,12 +106,12 @@ namespace RollingKitchenParhan.Pause
         {
             if (state == State.Closed)
             {
-                if (Input.GetKeyDown(pauseKey) && CanPause()) Open();
+                if (ParhanInput.GetKeyDown(pauseKey) && CanPause()) Open();
                 return;
             }
             if (state != State.Open || busy || ModalOwnsInput) return;
 
-            if (Input.GetKeyDown(pauseKey))
+            if (ParhanInput.GetKeyDown(pauseKey))
             {
                 if (view == View.Main) Resume();
                 else ShowMain();
@@ -119,10 +119,10 @@ namespace RollingKitchenParhan.Pause
             }
             if (view != View.Main) return;
 
-            bool shift = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
-            if (Input.GetKeyDown(KeyCode.DownArrow) || Input.GetKeyDown(KeyCode.S) || (Input.GetKeyDown(KeyCode.Tab) && !shift)) MoveFocus(1);
-            else if (Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W) || (Input.GetKeyDown(KeyCode.Tab) && shift)) MoveFocus(-1);
-            else if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.Space)) Choose(options[focus]);
+            bool shift = ParhanInput.GetKey(KeyCode.LeftShift) || ParhanInput.GetKey(KeyCode.RightShift);
+            if (ParhanInput.GetKeyDown(KeyCode.DownArrow) || ParhanInput.GetKeyDown(KeyCode.S) || (ParhanInput.GetKeyDown(KeyCode.Tab) && !shift)) MoveFocus(1);
+            else if (ParhanInput.GetKeyDown(KeyCode.UpArrow) || ParhanInput.GetKeyDown(KeyCode.W) || (ParhanInput.GetKeyDown(KeyCode.Tab) && shift)) MoveFocus(-1);
+            else if (ParhanInput.GetKeyDown(KeyCode.Return) || ParhanInput.GetKeyDown(KeyCode.KeypadEnter) || ParhanInput.GetKeyDown(KeyCode.Space)) Choose(options[focus]);
         }
 
         public bool CanPause()

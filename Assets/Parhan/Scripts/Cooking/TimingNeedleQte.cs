@@ -151,7 +151,7 @@ namespace RollingKitchenParhan.Cooking
         private bool Pressed()
         {
             if (GamePause.IsPaused || ConfirmationModal.AnyOpen) return false;
-            return Input.GetKeyDown(key) || (acceptMouseClick && Input.GetMouseButtonDown(0));
+            return ParhanInput.GetKeyDown(key) || (acceptMouseClick && ParhanInput.GetMouseButtonDown(0));
         }
 
         private void LayoutZones(float target, float sweep)

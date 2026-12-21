@@ -116,7 +116,7 @@ namespace RollingKitchenParhan.Market
             if (!IsOpen) return;
             if (messageUntil > 0f && Time.unscaledTime > messageUntil) ShowMessage("", false, 0f);
             if (GamePause.IsPaused) return;
-            if (Input.GetKeyDown(KeyCode.Escape)) Close();
+            if (ParhanInput.GetKeyDown(KeyCode.Escape)) Close();
         }
 
         // ---------- Beli ----------

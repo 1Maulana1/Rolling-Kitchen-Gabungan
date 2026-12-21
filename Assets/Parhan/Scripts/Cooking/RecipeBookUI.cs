@@ -73,8 +73,8 @@ namespace RollingKitchenParhan.Cooking
         {
             if (!listenForHotkeys || GamePause.IsPaused) return;
             if (ConfirmationModal.AnyOpen || ConfirmationModal.LastClosedFrame == Time.frameCount) return;
-            if (Input.GetKeyDown(toggleKey) || Input.GetKeyDown(altToggleKey)) Toggle();
-            else if (IsOpen && Input.GetKeyDown(closeKey)) Close();
+            if (ParhanInput.GetKeyDown(toggleKey) || ParhanInput.GetKeyDown(altToggleKey)) Toggle();
+            else if (IsOpen && ParhanInput.GetKeyDown(closeKey)) Close();
         }
 
         public void Toggle()

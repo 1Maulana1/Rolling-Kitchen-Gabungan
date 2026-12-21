@@ -75,7 +75,7 @@ namespace RollingKitchenParhan.MainMenu
 
         private void Update()
         {
-            if (SlotsOpen && !ModalOwnsInput && !SceneTransition.IsLoading && Input.GetKeyDown(backKey)) CloseSlots();
+            if (SlotsOpen && !ModalOwnsInput && !SceneTransition.IsLoading && ParhanInput.GetKeyDown(backKey)) CloseSlots();
         }
 
         // ---------- Main buttons ----------

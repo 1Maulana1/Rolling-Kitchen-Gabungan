@@ -15,7 +15,8 @@ Repo ini menggabungkan dua versi Rolling Kitchen dalam satu proyek Unity:
 
 - Buka dengan **Unity 6000.6.5f1**. Mainkan dari `Assets/Scenes/TitleScreen.unity`.
 - Script Parhan memakai namespace `RollingKitchenParhan` (aslinya `RollingKitchen`) supaya tidak bentrok dengan kelas versi lokal, misalnya `Market` dan `AudioManager`.
-- Active Input Handling diatur ke **Both**, karena versi kota memakai Input lama dan versi lokal memakai Input System.
+- Semua script membaca keyboard dan mouse lewat Input System. Script versi kota memakai `ParhanInput` (nama fungsinya sama dengan Input lama). Active Input Handling masih **Both** untuk EventSystem lama di scene Parhan.
+- Volume Musik dan Efek di Options lokal juga mengatur suara versi kota (`GameAudioSettings` membaca `GameSettings`). Popup kota tanpa klip sendiri memakai suara menu lokal.
 
 ### Sistem yang sudah disatukan
 

@@ -56,7 +56,7 @@ public class BuildingInteract : MonoBehaviour
 
         PosisikanPopupDiAtasKepala();
 
-        if (!GameplayInputLock.IsLocked && Input.GetKeyDown(tombolInteraksi)) PindahScene();
+        if (!GameplayInputLock.IsLocked && ParhanInput.GetKeyDown(tombolInteraksi)) PindahScene();
     }
 
     private void PosisikanPopupDiAtasKepala()

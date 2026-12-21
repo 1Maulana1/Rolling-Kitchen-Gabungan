@@ -30,10 +30,10 @@ public class Player : MonoBehaviour
         float x = 0f;
         float y = 0f;
 
-        if (Input.GetKey(KeyCode.A)) x -= 1f;
-        if (Input.GetKey(KeyCode.D)) x += 1f;
-        if (Input.GetKey(KeyCode.S)) y -= 1f;
-        if (Input.GetKey(KeyCode.W)) y += 1f;
+        if (ParhanInput.GetKey(KeyCode.A)) x -= 1f;
+        if (ParhanInput.GetKey(KeyCode.D)) x += 1f;
+        if (ParhanInput.GetKey(KeyCode.S)) y -= 1f;
+        if (ParhanInput.GetKey(KeyCode.W)) y += 1f;
 
         moveInput = new Vector2(x, y).normalized;
     }

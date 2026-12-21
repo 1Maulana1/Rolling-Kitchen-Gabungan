@@ -81,19 +81,19 @@ namespace RollingKitchenParhan.Cooking
 
             Vector3 world = MouseWorld();
 
-            if (Input.GetMouseButtonDown(0) && !PointerOverUI()) OnPress(world);
+            if (ParhanInput.GetMouseButtonDown(0) && !PointerOverUI()) OnPress(world);
 
             if (dragging != null)
             {
                 ghost.position = world;
                 SetHoveredStation(Find<CookingStation>(world));
-                if (Input.GetMouseButtonUp(0)) Drop();
+                if (ParhanInput.GetMouseButtonUp(0)) Drop();
                 return;
             }
 
             SetHoveredItem(PointerOverUI() ? null : Find<FridgeIngredient>(world));
 
-            if (pressedStation != null && Input.GetMouseButtonUp(0))
+            if (pressedStation != null && ParhanInput.GetMouseButtonUp(0))
             {
                 var station = Find<CookingStation>(world);
                 if (station == pressedStation && (world - pressWorld).sqrMagnitude <= clickMaxDistance * clickMaxDistance)
@@ -244,7 +244,7 @@ namespace RollingKitchenParhan.Cooking
 
         private Vector3 MouseWorld()
         {
-            Vector3 m = Input.mousePosition;
+            Vector3 m = ParhanInput.mousePosition;
             m.z = -worldCamera.transform.position.z;
             Vector3 w = worldCamera.ScreenToWorldPoint(m);
             w.z = 0f;

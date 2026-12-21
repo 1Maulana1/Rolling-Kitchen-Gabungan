@@ -79,7 +79,7 @@ public abstract class PlayerInteractZone2D : MonoBehaviour
         if (!usable) return;
 
         UpdatePromptPosition();
-        if (Input.GetKeyDown(interactKey)) TryInteract();
+        if (ParhanInput.GetKeyDown(interactKey)) TryInteract();
     }
 
     /// <summary>Starts the interaction. Also hooked to the optional interact button.</summary>
