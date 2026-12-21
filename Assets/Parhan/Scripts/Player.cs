@@ -30,10 +30,11 @@ public class Player : MonoBehaviour
         float x = 0f;
         float y = 0f;
 
-        if (ParhanInput.GetKey(KeyCode.A)) x -= 1f;
-        if (ParhanInput.GetKey(KeyCode.D)) x += 1f;
-        if (ParhanInput.GetKey(KeyCode.S)) y -= 1f;
-        if (ParhanInput.GetKey(KeyCode.W)) y += 1f;
+        // WASD atau tombol panah, sama seperti pemain versi lokal.
+        if (ParhanInput.GetKey(KeyCode.A) || ParhanInput.GetKey(KeyCode.LeftArrow)) x -= 1f;
+        if (ParhanInput.GetKey(KeyCode.D) || ParhanInput.GetKey(KeyCode.RightArrow)) x += 1f;
+        if (ParhanInput.GetKey(KeyCode.S) || ParhanInput.GetKey(KeyCode.DownArrow)) y -= 1f;
+        if (ParhanInput.GetKey(KeyCode.W) || ParhanInput.GetKey(KeyCode.UpArrow)) y += 1f;
 
         moveInput = new Vector2(x, y).normalized;
     }
