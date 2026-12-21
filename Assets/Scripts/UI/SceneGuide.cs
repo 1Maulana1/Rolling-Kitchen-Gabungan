@@ -84,7 +84,8 @@ namespace RollingKitchen
             if (scene == nameof(GameScene.Pasar)) return texts.pasar;
             if (scene == nameof(GameScene.FoodTruck)) return texts.foodTruck;
             if (scene == nameof(GameScene.Home)) return texts.halaman;
-            if (scene == nameof(GameScene.City)) return gm.Phase == GamePhase.Pagi ? texts.kotaPagi : texts.kotaBuka;
+            if (scene == nameof(GameScene.City)) return gm.Phase == GamePhase.Pagi ? texts.kotaPagi
+                : gm.Phase == GamePhase.SiangSore && gm.ActivityPromptDay != gm.Day ? texts.kotaSiang : texts.kotaBuka;
             switch (gm.Phase)
             {
                 case GamePhase.Pagi: return texts.rumahPagi;

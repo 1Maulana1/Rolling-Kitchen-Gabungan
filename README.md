@@ -40,6 +40,8 @@ City   ─food truck: Pulang→ Home ─pintu rumah→ Rumah
 - Panel versi lokal (buku resep, dialog, menu jeda) ikut menghentikan pemain versi kota lewat `GameplayInputLock`.
 - Home dan City diberi lapisan warna per fase (`TintFase`): pagi bening, siang-sore jingga tipis, malam gelap kebiruan.
 - Pemain lokal (Rumah, Pasar) memakai suara langkah kaki yang sama dengan pemain kota.
+- Petunjuk kota saat siang mengingatkan bahwa eksperimen resep ada di dapur Rumah (Pulang dari food truck).
+- Build Windows sudah diuji: berhasil tanpa error.
 - Rekap harian menampilkan target hari yang baru ditutup (sebelumnya target hari berikutnya).
 - Papan "PASAR"/"TRUK" di Rumah masih gambar lama.
 

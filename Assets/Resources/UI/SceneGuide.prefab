@@ -75,6 +75,7 @@ MonoBehaviour:
   rumahMalam: 'Malam: pintu KANAN ke food truck, lalu di kota pilih Mulai Bekerja untuk servis utama. Setelahnya hari ditutup dan disimpan.'
   halaman: 'Halaman rumah: masuk lewat pintu rumah, atau dekati food truck dan tekan E untuk pergi ke kota. B: buku resep.'
   kotaPagi: 'Kota (pagi): lapak pasar ada di bawah, dekati dan tekan E untuk belanja. Food truck baru buka siang. B: buku resep.'
+  kotaSiang: 'Kota (siang): dekati food truck dan tekan E. Mulai Bekerja untuk berjualan, atau Pulang untuk eksperimen resep di dapur rumah. B: buku resep.'
   kotaBuka: 'Kota: dekati food truck dan tekan E. Mulai Bekerja untuk berjualan, atau Pulang ke rumah. B: buku resep.'
 --- !u!1 &696666888004324459
 GameObject:
