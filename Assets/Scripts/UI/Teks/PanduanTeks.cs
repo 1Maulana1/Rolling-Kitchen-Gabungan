@@ -30,10 +30,10 @@ namespace RollingKitchen
 
         [Header("Tutorial dunia kota (scene versi Parhan)")]
         [TextArea(2, 4)] public string halaman =
-            "Halaman rumah: masuk lewat pintu rumah, atau dekati food truck dan tekan E untuk pergi ke kota.";
+            "Halaman rumah: masuk lewat pintu rumah, atau dekati food truck dan tekan E untuk pergi ke kota. B: buku resep.";
         [TextArea(2, 4)] public string kotaPagi =
-            "Kota (pagi): lapak pasar ada di bawah, dekati dan tekan E untuk belanja. Food truck baru buka siang.";
+            "Kota (pagi): lapak pasar ada di bawah, dekati dan tekan E untuk belanja. Food truck baru buka siang. B: buku resep.";
         [TextArea(2, 4)] public string kotaBuka =
-            "Kota: dekati food truck dan tekan E. Mulai Bekerja untuk berjualan, atau Pulang ke rumah.";
+            "Kota: dekati food truck dan tekan E. Mulai Bekerja untuk berjualan, atau Pulang ke rumah. B: buku resep.";
     }
 }

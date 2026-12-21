@@ -40,6 +40,12 @@ namespace RollingKitchen
             GameInput.Locked = true;
         }
 
+        /// <summary>Tutup panel bila sedang terbuka (mis. tombol pintas buku resep ditekan lagi).</summary>
+        public static void Hide()
+        {
+            if (IsOpen) instance.Close();
+        }
+
         private void Close()
         {
             AudioManager.Play(Sfx.BukaTutupMenu);

@@ -11,7 +11,9 @@ public static class GameplayInputLock
 {
     private static readonly HashSet<object> owners = new HashSet<object>();
 
-    public static bool IsLocked => owners.Count > 0;
+    // Proyek gabungan: panel versi lokal (buku resep, dialog, menu jeda) memakai GameInput.Locked;
+    // pemain dan zona interaksi versi kota ikut berhenti saat panel itu terbuka.
+    public static bool IsLocked => owners.Count > 0 || RollingKitchen.GameInput.Locked;
 
     public static void Lock(object owner)
     {
