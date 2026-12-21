@@ -510,6 +510,8 @@ MonoBehaviour:
   - Koki-koki sering beli {item} buat {dish} istimewa, lho.
   - Ini cocok sekali untuk {dish}. Rahasianya {item}!
   - Kemarin ada yang borong {item}, katanya mau bikin {dish}.
+  sceneSetelahBelanja: 6
+  spawnSetelahBelanja: CityMarket
 --- !u!224 &117220809
 RectTransform:
   m_ObjectHideFlags: 0
@@ -565,7 +567,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 24, y: 20}
-  m_SizeDelta: {x: 700, y: 40}
+  m_SizeDelta: {x: 900, y: 40}
   m_Pivot: {x: 0, y: 0}
 --- !u!114 &200105335
 MonoBehaviour:
@@ -587,7 +589,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'WASD / Panah: gerak   E: bicara   Esc: tutup'
+  m_text: 'WASD / Panah: gerak   E: bicara   B: buku resep   Esc: tutup'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0ba36b3b8caab954f8623f6f682e314e, type: 2}
   m_sharedMaterial: {fileID: 6999330062101224255, guid: 0ba36b3b8caab954f8623f6f682e314e, type: 2}
@@ -4748,6 +4750,74 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 2.5625, y: 1.1875}
   m_EdgeRadius: 0
+--- !u!1 &1739928379
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1739928382}
+  - component: {fileID: 1739928381}
+  - component: {fileID: 1739928380}
+  m_Layer: 0
+  m_Name: Buku Resep (tombol B)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1739928380
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1739928379}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a2d8348ab52ea343bf3a487a5241557, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RollingKitchen.RecipeBookHotkey
+  tombol: 16
+  tombolLain: 3
+--- !u!114 &1739928381
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1739928379}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f4e7ec38681b834a9d6da2c8fd0b711, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RollingKitchen.RecipeBookStand
+  recipes: []
+  teksPrompt: 'E: Baca buku resep'
+  teksJudul: Buku Resep
+  teksResep: '<b>{0}</b>{1}  Rp {2}  [{3}]'
+  teksTandaSpesial: ' <color=#FFD24D>(spesial)</color>'
+  teksBahan: '   {0}'
+  teksPemisahBahan: ' + '
+  teksBahanBanyak: '{0} {1}'
+  teksRahasia: <color=#999999><b>??? (resep spesial)</b>  {0} bahan, salah satunya {1}. Coba di Dapur.</color>
+--- !u!4 &1739928382
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1739928379}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1751980838
 GameObject:
   m_ObjectHideFlags: 0
@@ -5894,3 +5964,4 @@ SceneRoots:
   - {fileID: 771860091}
   - {fileID: 1535971980}
   - {fileID: 54491170}
+  - {fileID: 1739928382}

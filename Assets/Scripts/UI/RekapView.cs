@@ -81,7 +81,7 @@ namespace RollingKitchen
             ShowStars(gm.LastDayStars);
 
             titleText.text = Teks.F(teksJudul, gm.LastDayNumber);
-            bodyText.text = Teks.F(teksIsi, gm.LastDayRevenue, gm.LastDayPoints, gm.DailyTarget,
+            bodyText.text = Teks.F(teksIsi, gm.LastDayRevenue, gm.LastDayPoints, gm.LastDayTarget > 0 ? gm.LastDayTarget : gm.DailyTarget,
                 gm.LastDayBonus > 0 ? Teks.F(teksBonus, gm.LastDayBonus) : "",
                 gm.LastDayNet, gm.FailedDays, gm.MaxFailedDays, gm.Money);
 

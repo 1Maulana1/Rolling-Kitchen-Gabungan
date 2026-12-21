@@ -21,6 +21,9 @@ namespace RollingKitchen
             rb = GetComponent<Rigidbody2D>();
             rb.gravityScale = 0f;
             rb.freezeRotation = true;
+
+            // Suara langkah kaki yang sama dengan pemain versi kota (ikut volume Efek di Options).
+            if (!TryGetComponent(out PlayerFootsteps _)) gameObject.AddComponent<PlayerFootsteps>();
         }
 
         private void Start() => targets = FindObjectsByType<Interactable>();
@@ -54,7 +57,8 @@ namespace RollingKitchen
             float bestDist = interactRange;
             foreach (var t in targets)
             {
-                if (t == null) continue;
+                // Komponen yang dimatikan tidak bisa didekati (mis. buku resep yang hanya dibuka dengan tombol B).
+                if (t == null || !t.isActiveAndEnabled) continue;
                 float d = Vector2.Distance(transform.position, t.transform.position);
                 if (d <= bestDist) { bestDist = d; best = t; }
             }

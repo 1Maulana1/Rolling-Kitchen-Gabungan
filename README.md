@@ -35,10 +35,12 @@ City   ─food truck: Pulang→ Home ─pintu rumah→ Rumah
 - `GameEconomy` (Parhan) meneruskan uang, hari, fase, dan simpanan ke `GameManager` bila ada, jadi HUD kota sama dengan HUD lokal. Bila scene Parhan diuji langsung tanpa `GameManager`, ia memakai datanya sendiri.
 - Menu jeda, panduan, dan musik versi lokal juga aktif di Home dan City. Menu jeda Parhan di kedua scene itu dimatikan.
 - Scene Parhan yang tidak dipakai di alur utama (MainMenu, Inside-Home, Inside-FoodTruck, Kitchen-POV) tetap ada, tapi dimatikan di Build Settings.
-- Stok bahan dan buku resep: hanya versi lokal yang dipakai. Bar stok, bar poin harian, dan petunjuk kontrol versi lokal tampil juga di Home dan City, dan tombol **B** (atau Tab) di kedua scene itu membuka buku resep lokal (isinya sama dengan buku di ruang tamu Rumah).
+- Stok bahan dan buku resep: hanya versi lokal yang dipakai. Bar stok, bar poin harian, dan petunjuk kontrol versi lokal tampil juga di Home dan City, dan tombol **B** (atau Tab) membuka buku resep lokal di Rumah, Pasar, Home, dan City (isinya sama dengan buku di ruang tamu Rumah).
 - Stok bahan versi Parhan (`PantryInventory`, id seperti `BEEF`, `RICE`), tokonya, dan buku resepnya hanya dipakai dapur versi Parhan (Inside-FoodTruck, Kitchen-POV), yang tidak ada di alur utama.
 - Panel versi lokal (buku resep, dialog, menu jeda) ikut menghentikan pemain versi kota lewat `GameplayInputLock`.
 - Home dan City diberi lapisan warna per fase (`TintFase`): pagi bening, siang-sore jingga tipis, malam gelap kebiruan.
+- Pemain lokal (Rumah, Pasar) memakai suara langkah kaki yang sama dengan pemain kota.
+- Rekap harian menampilkan target hari yang baru ditutup (sebelumnya target hari berikutnya).
 - Papan "PASAR"/"TRUK" di Rumah masih gambar lama.
 
 ## About

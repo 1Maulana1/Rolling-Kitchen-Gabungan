@@ -135,6 +135,8 @@ namespace RollingKitchen
         private int pointsToday;
         public int TodayPoints => pointsToday;
         public int LastDayPoints { get; private set; }
+        /// <summary>Target poin hari yang baru ditutup (target hari berikutnya bisa berbeda).</summary>
+        public int LastDayTarget { get; private set; }
         public int LastDayBonus { get; private set; }
         public event Action<int> PointsChanged;
 
@@ -238,6 +240,7 @@ namespace RollingKitchen
             LastDayNumber = day;
             LastDayRevenue = revenueToday;
             LastDayPoints = pointsToday;
+            LastDayTarget = dailyTarget;
 
             // Bintang dihitung dari poin (= pendapatan), bukan laba bersih.
             LastDayStars = CalculateStars(pointsToday);
@@ -324,7 +327,7 @@ namespace RollingKitchen
             moneyAtDayStart = money;
             revenueToday = 0;
             experimentFails = 0;
-            LastDayPoints = LastDayBonus = 0;
+            LastDayPoints = LastDayBonus = LastDayTarget = 0;
             ResetDailyPoints();
             ApplyDayConfig();
             DayChanged?.Invoke(day);
