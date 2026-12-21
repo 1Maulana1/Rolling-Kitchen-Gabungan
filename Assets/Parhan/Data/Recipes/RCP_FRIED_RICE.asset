@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13f5cb43ea7eac84a8ac91339e2e3482, type: 3}
+  m_Name: RCP_FRIED_RICE
+  m_EditorClassIdentifier: Assembly-CSharp::RollingKitchenParhan.Data.RecipeData
+  id: RCP_FRIED_RICE
+  displayName: Fried Rice
+  utensil: {fileID: 11400000, guid: 8d805b88874ea744b97f020c29e28ac8, type: 2}
+  ingredients:
+  - {fileID: 11400000, guid: 01a04e58556eb7740a191254645b1cfc, type: 2}
+  - {fileID: 11400000, guid: 3c6a210528b77da49ac0ebe7e2d52732, type: 2}
+  - {fileID: 11400000, guid: f3640acf3b71a2146ba176bb6e730791, type: 2}
+  - {fileID: 11400000, guid: e9ab90ed771f77a4ca70ffa9d7daf9b7, type: 2}
+  output: {fileID: 11400000, guid: abf0bf095827bc942af80a3cbea20c39, type: 2}
+  isSecret: 0
+  qteDifficulty: 1

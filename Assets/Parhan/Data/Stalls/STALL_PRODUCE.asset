@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d36ca0d797d09e41bb555baed042902, type: 3}
+  m_Name: STALL_PRODUCE
+  m_EditorClassIdentifier: Assembly-CSharp::RollingKitchenParhan.Data.MarketStallData
+  id: STALL_PRODUCE
+  displayName: Produce, Egg & Rice Stand
+  sprite: {fileID: 21300000, guid: 0437fd834246c8a42bd5c09e8aea0389, type: 3}
+  category: 0
+  goods:
+  - {fileID: 11400000, guid: 3c6a210528b77da49ac0ebe7e2d52732, type: 2}
+  - {fileID: 11400000, guid: 01a04e58556eb7740a191254645b1cfc, type: 2}
+  interactPrompt: '[E] Beli Telur & Beras'
+  description: Fresh eggs, rice and seasonal produce.
+  footprint:
+    serializedVersion: 2
+    x: -3.8
+    y: 0
+    width: 7.6
+    height: 1
+  interactArea:
+    serializedVersion: 2
+    x: -3.2
+    y: -2.2
+    width: 6.4
+    height: 3.2
+  promptOffset: {x: 0, y: 8}

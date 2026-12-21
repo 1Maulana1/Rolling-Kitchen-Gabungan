@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a349435d272fa1940883075a02dbea19, type: 3}
+  m_Name: DISH_SPICY_BEEF_STIR_FRY
+  m_EditorClassIdentifier: Assembly-CSharp::RollingKitchenParhan.Data.DishData
+  id: DISH_SPICY_BEEF_STIR_FRY
+  displayName: Spicy Beef Stir-Fry
+  icon: {fileID: 21300000, guid: 877827caeef539d4fbe4dbec3e6e7b60, type: 3}
+  sellPrice: 50
+  description: 'Secret: beef and egg seared hot with sambal.'

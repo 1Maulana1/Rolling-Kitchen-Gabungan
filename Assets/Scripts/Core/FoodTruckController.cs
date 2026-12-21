@@ -35,6 +35,8 @@ namespace RollingKitchen
             public RectTransform qteZone;
             [Tooltip("Penanda yang bergerak di slider QTE.")]
             public RectTransform qteMarker;
+            [Tooltip("Api kompor + gerak alat saat memasak. Kosong = dicari otomatis menurut jenis alat.")]
+            public CookingMotion gerak;
 
             [NonSerialized] public ToolState state;
             [NonSerialized] public List<IngredientData> contents;
@@ -435,9 +437,11 @@ namespace RollingKitchen
             foreach (var r in AllRecipes)
                 if (r != null && (!r.isSpecial || gm.Recipes.IsUnlocked(r))) menu.Add(r);
 
+            var motions = FindObjectsByType<CookingMotion>(FindObjectsInactive.Include, FindObjectsSortMode.None);
             foreach (var t in tools)
             {
                 t.contents = new List<IngredientData>();
+                if (t.gerak == null) t.gerak = motions.FirstOrDefault(m => m.AlatMasak == t.tool);
                 var slot = t;
                 t.button.onClick.AddListener(() => OnToolClicked(slot));
                 t.qteButton.onClick.AddListener(() => ResolveQte(slot, true, InZone(slot)));
@@ -514,7 +518,11 @@ namespace RollingKitchen
 
             UpdateSpawning();
             UpdateCustomers();
-            foreach (var t in tools) UpdateTool(t);
+            foreach (var t in tools)
+            {
+                UpdateTool(t);
+                if (t.gerak) t.gerak.Aktif = t.state == ToolState.Cooking;
+            }
 
             if (messageText && messageTimer > 0f)
             {
@@ -1077,7 +1085,11 @@ namespace RollingKitchen
                 lost++;
                 gm.Stats.customersLost++;
             }
-            foreach (var t in tools) t.qtePrompt.SetActive(false);
+            foreach (var t in tools)
+            {
+                t.qtePrompt.SetActive(false);
+                if (t.gerak) t.gerak.Aktif = false;
+            }
 
             summaryText.text = Teks.F(teks.ringkasan, night ? teks.servisMalam : teks.servisSiang,
                                       served, lost, revenue, gm.TodayPoints, gm.DailyTarget) +

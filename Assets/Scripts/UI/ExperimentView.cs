@@ -27,6 +27,8 @@ namespace RollingKitchen
         [SerializeField] private Image progressFill;
         [SerializeField] private TMP_Text resultText;
         [SerializeField] private Image resultIcon;
+        [Tooltip("Api kompor + goyang wajan selama mengaduk. Kosong = dicari di layar ini.")]
+        [SerializeField] private CookingMotion gerakWajan;
         [SerializeField] private Button cookButton;
         [SerializeField] private TMP_Text closeLabel;
         [SerializeField] private RecipeData[] specialRecipes;
@@ -127,6 +129,8 @@ namespace RollingKitchen
         private IEnumerator Stir()
         {
             stirring = true;
+            if (gerakWajan == null && panelRoot) gerakWajan = panelRoot.GetComponentInChildren<CookingMotion>(true);
+            if (gerakWajan) gerakWajan.Aktif = true;
             if (resultText) resultText.text = teksMengaduk;
             AudioManager.Play(Sfx.Aduk);
             AudioManager.Play(Sfx.EksperimenMenunggu, 0.6f);
@@ -137,6 +141,7 @@ namespace RollingKitchen
                 yield return null;
             }
             if (progressFill) progressFill.fillAmount = 1f;
+            if (gerakWajan) gerakWajan.Aktif = false;
             stirring = false;
             Resolve();
         }

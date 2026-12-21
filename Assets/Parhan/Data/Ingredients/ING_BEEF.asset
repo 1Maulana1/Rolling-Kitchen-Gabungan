@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0c3dfe798f6996479598ed1ae30a17a, type: 3}
+  m_Name: ING_BEEF
+  m_EditorClassIdentifier: Assembly-CSharp::RollingKitchenParhan.Data.IngredientData
+  id: ING_BEEF
+  displayName: Beef
+  sprite: {fileID: 21300000, guid: fe34d0b60da61ab41bfda305c7a171fa, type: 3}
+  outOfStockSprite: {fileID: 0}
+  basePrice: 12

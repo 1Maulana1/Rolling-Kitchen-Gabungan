@@ -23,6 +23,23 @@ namespace RollingKitchen.EditorTools
         internal const string BottlesPath = Folder + "botol-bumbu.png";        // 58 x 46, botol + wadah sutil
         internal const string StoragePath = Folder + "wadah-penyimpanan.png";  // 80 x 50, tong beras + kotak bumbu
         internal const string OldBottlesPath = Folder + "botol-lemari-kanan.png"; // 78 x 45, pengganti botol lukisan latar
+        internal const string KnifePath = Folder + "pisau.png";                // 40 x 29, diangkat dari talenan laci
+        // Api (80 x 80, bingkai 0-7), dipasang di belakang alat: lidah api kecil berjajar di bawah dan
+        // sisi bawah wajan/panci. Sejajar kompor di bawah, 30 px lebih tinggi di atas.
+        internal const string PanFlameFormat = Folder + "api-wajan-{0}.png";
+        internal const string PotFlameFormat = Folder + "api-panci-{0}.png";
+        private const int FlameFrameCount = 8;
+        private const float FlameFps = 8f;
+        // Uap (40 x 56, bingkai 0-7) naik pelan dari masakan; anak gambar alat agar ikut bergoyang.
+        internal const string SteamFormat = Folder + "uap-{0}.png";
+        private const int SteamFrameCount = 8;
+        private const float SteamFps = 6f;
+        // Letak kiri-atas gambar uap di gambar alat (piksel gambar): dari tengah wajan, dari atas tutup panci.
+        private static readonly Vector2 PanSteamAt = new Vector2(8, -36);
+        private static readonly Vector2 PotSteamAt = new Vector2(8, -45);
+
+        // Letak pisau di gambar talenan laci (piksel gambar).
+        private static readonly Vector2 KnifeOnBoard = new Vector2(4, 11);
 
         private const float Scale = 4f;
         private const string GroupName = "Kompor dan Alat";
@@ -65,11 +82,20 @@ namespace RollingKitchen.EditorTools
             var firstTool = canvas.Find(ToolType.Penggorengan.ToString());
             if (firstTool) group.transform.SetSiblingIndex(firstTool.GetSiblingIndex());
 
-            Picture(group.transform, "Kompor 1", Load(StovePath), FtStove1);
-            Picture(group.transform, "Kompor 2", Load(StovePath), FtStove2);
-            Picture(group.transform, "Penggorengan", Load(PanPath), FtPan);
-            Picture(group.transform, "Panci", Load(PotPath), FtPot);
+            var stove1 = Picture(group.transform, "Kompor 1", Load(StovePath), FtStove1);
+            var stove2 = Picture(group.transform, "Kompor 2", Load(StovePath), FtStove2);
+            // Api di antara kompor dan alat: alat menutup tengahnya, lidah api menyembul di tepinya.
+            var flames1 = Flames(group.transform, stove1, "Api Kompor 1", PanFlameFormat);
+            var pan = Picture(group.transform, "Penggorengan", Load(PanPath), FtPan);
+            var flames2 = Flames(group.transform, stove2, "Api Kompor 2", PotFlameFormat);
+            var pot = Picture(group.transform, "Panci", Load(PotPath), FtPot);
             Picture(group.transform, "Talenan", Load(DrawerBoardPath), FtBoard);
+            var knife = Picture(group.transform, "Pisau", Load(KnifePath), FtBoard + KnifeOnBoard);
+            AddMotion(pan, ToolType.Penggorengan, CookingMotion.Gerak.Wajan, flames1, PanFlameFormat,
+                      Steam(pan, PanSteamAt));
+            AddMotion(pot, ToolType.Panci, CookingMotion.Gerak.Panci, flames2, PotFlameFormat,
+                      Steam(pot, PotSteamAt));
+            AddMotion(knife, ToolType.Talenan, CookingMotion.Gerak.Pisau, null, null, null);
             Picture(group.transform, "Tumpukan Kemasan", Load(BoxesPath), FtBoxes);
             Picture(group.transform, "Botol dan Alat", Load(BottlesPath), FtBottles);
             Picture(group.transform, "Saus, Minyak, Jeriken", Load(OldBottlesPath), FtOldBottles);
@@ -88,8 +114,15 @@ namespace RollingKitchen.EditorTools
         internal static void PlaceInKitchen(RectTransform pot, RectTransform resultIcon)
         {
             var screen = pot.parent;
-            var old = screen.Find("Kompor");
-            if (old) Object.DestroyImmediate(old.gameObject);
+            foreach (var name in new[] { "Kompor", "Api Kompor" })
+            {
+                var old = screen.Find(name);
+                if (old) Object.DestroyImmediate(old.gameObject);
+            }
+            var oldMotion = pot.GetComponent<CookingMotion>();
+            if (oldMotion) Object.DestroyImmediate(oldMotion);
+            var oldSteam = pot.Find(SteamName);
+            if (oldSteam) Object.DestroyImmediate(oldSteam.gameObject);
 
             var stove = Load(StovePath);
             var go = new GameObject("Kompor", typeof(RectTransform), typeof(Image));
@@ -107,6 +140,12 @@ namespace RollingKitchen.EditorTools
             pot.anchoredPosition = KitchenPanOffset;
             if (resultIcon) resultIcon.anchoredPosition = KitchenResultOffset;
 
+            // Api menyala dan wajan bergoyang selama mengaduk (ExperimentView).
+            var flames = Flames(screen, rt, "Api Kompor", PanFlameFormat);
+            flames.SetSiblingIndex(pot.GetSiblingIndex()); // di belakang wajan
+            AddMotion(pot, ToolType.Penggorengan, CookingMotion.Gerak.Wajan, flames, PanFlameFormat,
+                      Steam(pot, PanSteamAt));
+
             var art = AssetDatabase.LoadAssetAtPath<GameArt>("Assets/Resources/GameArt.asset");
             if (art)
             {
@@ -115,7 +154,7 @@ namespace RollingKitchen.EditorTools
             }
         }
 
-        private static void Picture(Transform parent, string name, Sprite sprite, Vector2 topLeft)
+        private static RectTransform Picture(Transform parent, string name, Sprite sprite, Vector2 topLeft)
         {
             var go = new GameObject(name, typeof(RectTransform), typeof(Image));
             go.transform.SetParent(parent, false);
@@ -126,6 +165,80 @@ namespace RollingKitchen.EditorTools
             var img = go.GetComponent<Image>();
             img.sprite = sprite;
             img.raycastTarget = false;
+            return rt;
+        }
+
+        private static Sprite[] FlameFrames(string format)
+        {
+            var frames = new Sprite[FlameFrameCount];
+            for (int i = 0; i < frames.Length; i++) frames[i] = Load(string.Format(format, i));
+            return frames;
+        }
+
+        /// <summary>
+        /// Gambar api selebar kompor, sejajar tepi bawah dan kiri kompor (lebih tinggi ke atas).
+        /// Mati (tidak aktif) sampai CookingMotion menyalakannya.
+        /// </summary>
+        private static RectTransform Flames(Transform parent, RectTransform stove, string name, string format)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(Image));
+            go.transform.SetParent(parent, false);
+            var rt = (RectTransform)go.transform;
+            var img = go.GetComponent<Image>();
+            img.sprite = FlameFrames(format)[0];
+            img.raycastTarget = false;
+            rt.anchorMin = stove.anchorMin;
+            rt.anchorMax = stove.anchorMax;
+            rt.pivot = stove.pivot;
+            rt.sizeDelta = img.sprite.rect.size * Scale;
+            // Tepi bawah sama dengan kompor, berapa pun pivotnya.
+            rt.anchoredPosition = stove.anchoredPosition
+                                  + new Vector2(0, stove.pivot.y * (rt.sizeDelta.y - stove.sizeDelta.y));
+            go.SetActive(false);
+            return rt;
+        }
+
+        private const string SteamName = "Uap";
+
+        /// <summary>Gambar uap sebagai anak gambar alat (ikut bergoyang); mati sampai CookingMotion menyalakannya.</summary>
+        private static Image Steam(RectTransform tool, Vector2 topLeft)
+        {
+            var frame = Load(string.Format(SteamFormat, 0));
+            var go = new GameObject(SteamName, typeof(RectTransform), typeof(Image));
+            go.transform.SetParent(tool, false);
+            var rt = (RectTransform)go.transform;
+            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0, 1);
+            rt.anchoredPosition = new Vector2(topLeft.x * Scale, -topLeft.y * Scale);
+            rt.sizeDelta = frame.rect.size * Scale;
+            var img = go.GetComponent<Image>();
+            img.sprite = frame;
+            img.raycastTarget = false;
+            go.SetActive(false);
+            return img;
+        }
+
+        private static void AddMotion(RectTransform target, ToolType tool, CookingMotion.Gerak gerak,
+                                      RectTransform flames, string flameFormat, Image steam)
+        {
+            var m = target.gameObject.AddComponent<CookingMotion>();
+            var so = new SerializedObject(m);
+            so.FindProperty("alatMasak").enumValueIndex = (int)tool;
+            so.FindProperty("gerak").enumValueIndex = (int)gerak;
+            so.FindProperty("alat").objectReferenceValue = target;
+            so.FindProperty("api").objectReferenceValue = flames;
+            var frames = flames ? FlameFrames(flameFormat) : new Sprite[0];
+            var fp = so.FindProperty("apiFrames");
+            fp.arraySize = frames.Length;
+            for (int i = 0; i < frames.Length; i++) fp.GetArrayElementAtIndex(i).objectReferenceValue = frames[i];
+
+            so.FindProperty("apiFps").floatValue = FlameFps;
+            so.FindProperty("uapFps").floatValue = SteamFps;
+            so.FindProperty("uap").objectReferenceValue = steam;
+            var sp = so.FindProperty("uapFrames");
+            sp.arraySize = steam ? SteamFrameCount : 0;
+            for (int i = 0; i < sp.arraySize; i++)
+                sp.GetArrayElementAtIndex(i).objectReferenceValue = Load(string.Format(SteamFormat, i));
+            so.ApplyModifiedPropertiesWithoutUndo();
         }
 
         [MenuItem("Rolling Kitchen/Pasang Kompor dan Alat Masak")]

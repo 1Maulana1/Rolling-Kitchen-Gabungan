@@ -54,6 +54,21 @@ namespace RollingKitchen
 
         public void OpenOptions() => OptionsMenu.Open();
 
+        [Header("Versi kota (proyek Parhan di Assets/Parhan)")]
+        [Tooltip("Scene menu utama versi kota. Harus terdaftar di Build Settings.")]
+        [SerializeField] private string sceneVersiKota = "MainMenu";
+
+        /// <summary>Pindah ke game versi kota (menu utama Parhan).</summary>
+        public void OpenCityVersion()
+        {
+            if (!Application.CanStreamedLevelBeLoaded(sceneVersiKota))
+            {
+                Debug.LogError($"TitleView: scene '{sceneVersiKota}' tidak ada di Build Settings.", this);
+                return;
+            }
+            UnityEngine.SceneManagement.SceneManager.LoadScene(sceneVersiKota);
+        }
+
         public void OpenSlots()
         {
             confirmSlot = -1;

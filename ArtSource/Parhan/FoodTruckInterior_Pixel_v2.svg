@@ -1,0 +1,328 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="426" height="240" viewBox="0 0 426 240" shape-rendering="crispEdges">
+  <defs>
+    <!-- 2x2 checker dithers between neighbouring colours -->
+    <pattern id="d1" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="2" height="2" fill="#45386b"/><rect width="1" height="1" fill="#2b2d5c"/><rect x="1" y="1" width="1" height="1" fill="#2b2d5c"/></pattern>
+    <pattern id="d2" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="2" height="2" fill="#6b4a7a"/><rect width="1" height="1" fill="#45386b"/><rect x="1" y="1" width="1" height="1" fill="#45386b"/></pattern>
+    <pattern id="d3" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="2" height="2" fill="#b8687a"/><rect width="1" height="1" fill="#6b4a7a"/><rect x="1" y="1" width="1" height="1" fill="#6b4a7a"/></pattern>
+    <pattern id="d4" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="2" height="2" fill="#e8936c"/><rect width="1" height="1" fill="#b8687a"/><rect x="1" y="1" width="1" height="1" fill="#b8687a"/></pattern>
+    <pattern id="d5" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="2" height="2" fill="#f4b36f"/><rect width="1" height="1" fill="#e8936c"/><rect x="1" y="1" width="1" height="1" fill="#e8936c"/></pattern>
+    <!-- sparse light speckle -->
+    <pattern id="ceilGlow" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#6a7682"/><rect x="1" y="1" width="1" height="1" fill="#6a7682"/></pattern>
+    <pattern id="ceilGlow2" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#8a8f86"/></pattern>
+    <pattern id="lampGlow" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#f6c98a"/></pattern>
+    <pattern id="steelHi" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="2" height="2" fill="#c3ccd2"/><rect width="1" height="1" fill="#e6ecef"/><rect x="1" y="1" width="1" height="1" fill="#e6ecef"/></pattern>
+    <pattern id="steelLo" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="2" height="2" fill="#c3ccd2"/><rect width="1" height="1" fill="#aab4bb"/></pattern>
+    <pattern id="warmSpill" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="2" height="2" fill="#c3ccd2"/><rect width="1" height="1" fill="#e2d6bf"/></pattern>
+    <pattern id="wallLo" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="2" height="2" fill="#8aa585"/><rect width="1" height="1" fill="#7a9576"/><rect x="1" y="1" width="1" height="1" fill="#7a9576"/></pattern>
+    <!-- corrugated stainless panel -->
+    <pattern id="corr" x="0" width="20" height="4" patternUnits="userSpaceOnUse">
+      <rect width="20" height="4" fill="#b7c0c6"/>
+      <rect x="0" width="2" height="4" fill="#d6dde2"/>
+      <rect x="9" width="6" height="4" fill="#9aa6ae"/>
+      <rect x="15" width="3" height="4" fill="#7f8a92"/>
+      <rect x="18" width="2" height="4" fill="#9aa6ae"/>
+      <rect x="2" y="0" width="1" height="1" fill="#d6dde2"/><rect x="3" y="2" width="1" height="1" fill="#d6dde2"/>
+      <rect x="14" y="1" width="1" height="1" fill="#7f8a92"/><rect x="14" y="3" width="1" height="1" fill="#7f8a92"/>
+    </pattern>
+    <!-- teal tiles -->
+    <pattern id="tiles" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#6fa5a0"/>
+      <rect width="8" height="8" fill="#7fb3ad"/><rect x="8" y="8" width="8" height="8" fill="#7fb3ad"/>
+      <rect width="16" height="1" fill="#5f8f89"/><rect y="8" width="16" height="1" fill="#5f8f89"/>
+      <rect width="1" height="16" fill="#5f8f89"/><rect x="8" width="1" height="16" fill="#5f8f89"/>
+      <rect x="2" y="2" width="2" height="1" fill="#a5d0c9"/><rect x="10" y="10" width="2" height="1" fill="#a5d0c9"/>
+    </pattern>
+    <clipPath id="ceil"><rect x="0" y="0" width="426" height="51"/></clipPath>
+    <clipPath id="win"><rect x="135" y="56" width="209" height="85"/></clipPath>
+    <clipPath id="floor"><rect x="0" y="211" width="348" height="28"/></clipPath>
+  </defs>
+
+  <!-- ================= CEILING ================= -->
+  <rect x="0" y="0" width="426" height="52" fill="#4a5560"/>
+  <g clip-path="url(#ceil)">
+    <rect x="117" y="4" width="128" height="39" fill="url(#ceilGlow)"/>
+    <g stroke="#3a434d" stroke-width="2" shape-rendering="crispEdges">
+      <line x1="-211" y1="0" x2="233" y2="121"/><line x1="-158" y1="0" x2="233" y2="121"/>
+      <line x1="-105" y1="0" x2="233" y2="121"/><line x1="-51" y1="0" x2="233" y2="121"/>
+      <line x1="2" y1="0" x2="233" y2="121"/><line x1="55" y1="0" x2="233" y2="121"/>
+      <line x1="108" y1="0" x2="233" y2="121"/><line x1="162" y1="0" x2="233" y2="121"/>
+      <line x1="215" y1="0" x2="233" y2="121"/><line x1="268" y1="0" x2="233" y2="121"/>
+      <line x1="321" y1="0" x2="233" y2="121"/><line x1="375" y1="0" x2="233" y2="121"/>
+      <line x1="428" y1="0" x2="233" y2="121"/><line x1="481" y1="0" x2="233" y2="121"/>
+      <line x1="534" y1="0" x2="233" y2="121"/><line x1="588" y1="0" x2="233" y2="121"/>
+      <line x1="641" y1="0" x2="233" y2="121"/>
+    </g>
+    <g stroke="#6a7682" stroke-width="1">
+      <line x1="-209" y1="0" x2="234" y2="121"/><line x1="-155" y1="0" x2="234" y2="121"/>
+      <line x1="-102" y1="0" x2="234" y2="121"/><line x1="-49" y1="0" x2="234" y2="121"/>
+      <line x1="4" y1="0" x2="234" y2="121"/><line x1="58" y1="0" x2="234" y2="121"/>
+      <line x1="111" y1="0" x2="234" y2="121"/><line x1="164" y1="0" x2="234" y2="121"/>
+      <line x1="217" y1="0" x2="234" y2="121"/><line x1="271" y1="0" x2="234" y2="121"/>
+      <line x1="324" y1="0" x2="234" y2="121"/><line x1="377" y1="0" x2="234" y2="121"/>
+      <line x1="430" y1="0" x2="234" y2="121"/><line x1="484" y1="0" x2="234" y2="121"/>
+      <line x1="537" y1="0" x2="234" y2="121"/><line x1="590" y1="0" x2="234" y2="121"/>
+      <line x1="643" y1="0" x2="234" y2="121"/>
+    </g>
+  </g>
+  <!-- cross rails -->
+  <rect x="0" y="5" width="426" height="3" fill="#9aa6b0"/><rect x="0" y="5" width="426" height="1" fill="#c9d2d8"/><rect x="0" y="8" width="426" height="1" fill="#2a2230"/>
+  <rect x="0" y="36" width="426" height="3" fill="#9aa6b0"/><rect x="0" y="36" width="426" height="1" fill="#c9d2d8"/><rect x="0" y="38" width="426" height="1" fill="#2a2230"/>
+  <!-- light panel -->
+  <rect x="132" y="10" width="96" height="23" fill="#2a2230"/>
+  <rect x="133" y="11" width="94" height="21" fill="#5b6670"/>
+  <rect x="136" y="13" width="89" height="16" fill="#ffe39a"/>
+  <rect x="139" y="16" width="82" height="11" fill="#fff1c4"/>
+  <rect x="136" y="28" width="89" height="1" fill="#e0b86a"/>
+  <rect x="178" y="13" width="1" height="16" fill="#e0b86a"/>
+  <!-- back edge of ceiling -->
+  <rect x="0" y="50" width="426" height="3" fill="#39414a"/><rect x="0" y="51" width="426" height="1" fill="#2a2230"/>
+
+  <!-- ================= BACK WALL (left of window) ================= -->
+  <rect x="0" y="52" width="135" height="91" fill="#8aa585"/>
+  <rect x="0" y="98" width="135" height="9" fill="url(#wallLo)"/>
+  <rect x="0" y="106" width="135" height="36" fill="url(#tiles)"/>
+  <rect x="0" y="106" width="135" height="1" fill="#2a2230"/>
+  <!-- open shelf -->
+  <rect x="0" y="76" width="103" height="5" fill="#2a2230"/>
+  <rect x="0" y="77" width="102" height="3" fill="#9b6a43"/><rect x="0" y="77" width="102" height="1" fill="#b07a4a"/>
+  <rect x="9" y="81" width="3" height="6" fill="#2a2230"/><rect x="10" y="81" width="1" height="5" fill="#6f7c84"/>
+  <rect x="88" y="81" width="3" height="6" fill="#2a2230"/><rect x="89" y="81" width="1" height="5" fill="#6f7c84"/>
+  <!-- jar (orange) -->
+  <rect x="5" y="62" width="11" height="14" fill="#2a2230"/><rect x="6" y="65" width="9" height="11" fill="#cfe6ea"/>
+  <rect x="7" y="69" width="7" height="6" fill="#f0a24e"/><rect x="6" y="63" width="9" height="2" fill="#d9605a"/><rect x="7" y="66" width="1" height="8" fill="#eef8fa"/>
+  <!-- jar (green) -->
+  <rect x="19" y="65" width="9" height="11" fill="#2a2230"/><rect x="20" y="68" width="7" height="8" fill="#cfe6ea"/>
+  <rect x="21" y="71" width="5" height="4" fill="#8cc657"/><rect x="20" y="66" width="7" height="2" fill="#4f8f86"/>
+  <!-- spice tins -->
+  <rect x="31" y="68" width="6" height="8" fill="#2a2230"/><rect x="32" y="71" width="4" height="5" fill="#b7c0c6"/><rect x="32" y="69" width="4" height="2" fill="#c95a50"/>
+  <rect x="38" y="68" width="6" height="8" fill="#2a2230"/><rect x="39" y="71" width="4" height="5" fill="#b7c0c6"/><rect x="39" y="69" width="4" height="2" fill="#f0c43a"/>
+  <rect x="45" y="68" width="6" height="8" fill="#2a2230"/><rect x="46" y="71" width="4" height="5" fill="#b7c0c6"/><rect x="46" y="69" width="4" height="2" fill="#b98ac7"/>
+  <!-- stacked bowls -->
+  <rect x="55" y="70" width="17" height="6" fill="#2a2230"/><rect x="56" y="71" width="15" height="2" fill="#ecdcbc"/>
+  <rect x="56" y="73" width="15" height="2" fill="#f6e6c8"/><rect x="58" y="75" width="11" height="1" fill="#2a2230"/>
+  <!-- small plant -->
+  <rect x="80" y="62" width="2" height="8" fill="#6aa848"/><rect x="83" y="60" width="2" height="10" fill="#6aa848"/><rect x="86" y="63" width="2" height="7" fill="#6aa848"/>
+  <rect x="83" y="60" width="2" height="2" fill="#8cc657"/><rect x="80" y="62" width="2" height="2" fill="#8cc657"/>
+  <rect x="78" y="69" width="11" height="7" fill="#2a2230"/><rect x="79" y="70" width="9" height="6" fill="#c26a4a"/><rect x="79" y="70" width="9" height="1" fill="#e08e68"/>
+  <!-- oil bottle -->
+  <rect x="93" y="64" width="7" height="12" fill="#2a2230"/><rect x="94" y="66" width="5" height="10" fill="#e8c35a"/>
+  <rect x="95" y="60" width="3" height="5" fill="#2a2230"/><rect x="96" y="61" width="1" height="4" fill="#e8c35a"/><rect x="95" y="67" width="1" height="7" fill="#fff1c4"/>
+
+  <!-- utensil hooks -->
+  <rect x="6" y="88" width="45" height="3" fill="#2a2230"/><rect x="6" y="88" width="45" height="1" fill="#c9d2d8"/><rect x="6" y="89" width="45" height="1" fill="#6f7c84"/>
+  <rect x="12" y="91" width="2" height="2" fill="#2a2230"/><rect x="26" y="91" width="2" height="2" fill="#2a2230"/><rect x="40" y="91" width="2" height="3" fill="#2a2230"/>
+  <rect x="12" y="93" width="2" height="8" fill="#b7c0c6"/>
+  <rect x="9" y="100" width="8" height="5" fill="#2a2230"/><rect x="10" y="100" width="6" height="4" fill="#b7c0c6"/><rect x="10" y="100" width="6" height="1" fill="#e6ecef"/>
+  <rect x="26" y="93" width="2" height="6" fill="#7a4a35"/>
+  <rect x="23" y="98" width="8" height="8" fill="#2a2230"/><rect x="24" y="99" width="6" height="6" fill="#d9dfe3"/>
+  <!-- blank notes -->
+  <rect x="58" y="86" width="12" height="13" fill="#2a2230"/><rect x="59" y="87" width="10" height="11" fill="#fff6dd"/><rect x="63" y="87" width="2" height="2" fill="#d9605a"/>
+  <rect x="73" y="89" width="11" height="11" fill="#2a2230"/><rect x="74" y="90" width="9" height="9" fill="#f6e6a0"/><rect x="78" y="90" width="2" height="1" fill="#4f8f86"/>
+  <!-- outlet -->
+  <rect x="104" y="93" width="11" height="9" fill="#2a2230"/><rect x="105" y="94" width="9" height="7" fill="#ece5d4"/>
+  <rect x="107" y="97" width="1" height="2" fill="#2a2230"/><rect x="112" y="97" width="1" height="2" fill="#2a2230"/>
+  <!-- small hanging light -->
+  <rect x="108" y="72" width="22" height="12" fill="url(#lampGlow)"/>
+  <rect x="119" y="52" width="1" height="11" fill="#2a2230"/>
+  <polygon points="113,63 125,63 128,70 110,70" fill="#2a2230"/>
+  <polygon points="114,64 124,64 126,69 112,69" fill="#e0a04a"/>
+  <rect x="115" y="65" width="3" height="1" fill="#f6c676"/>
+  <rect x="116" y="70" width="6" height="2" fill="#fff4cf"/>
+
+  <!-- ================= WINDOW + OUTSIDE ================= -->
+  <rect x="130" y="51" width="218" height="93" fill="#2a2230"/>
+  <rect x="131" y="52" width="217" height="91" fill="#9aa6b0"/>
+  <rect x="131" y="52" width="217" height="1" fill="#c9d2d8"/>
+  <rect x="134" y="55" width="211" height="87" fill="#2a2230"/>
+  <g clip-path="url(#win)">
+    <!-- sky bands with dithered seams -->
+    <rect x="135" y="56" width="209" height="15" fill="#2b2d5c"/>
+    <rect x="135" y="71" width="209" height="2" fill="url(#d1)"/>
+    <rect x="135" y="73" width="209" height="9" fill="#45386b"/>
+    <rect x="135" y="82" width="209" height="2" fill="url(#d2)"/>
+    <rect x="135" y="83" width="209" height="7" fill="#6b4a7a"/>
+    <rect x="135" y="91" width="209" height="2" fill="url(#d3)"/>
+    <rect x="135" y="92" width="209" height="7" fill="#b8687a"/>
+    <rect x="135" y="99" width="209" height="2" fill="url(#d4)"/>
+    <rect x="135" y="101" width="209" height="7" fill="#e8936c"/>
+    <rect x="135" y="108" width="209" height="2" fill="url(#d5)"/>
+    <rect x="135" y="110" width="209" height="31" fill="#f4b36f"/>
+    <!-- stars in the side gaps -->
+    <rect x="138" y="60" width="1" height="1" fill="#fff3d6"/><rect x="142" y="67" width="1" height="1" fill="#fff3d6"/>
+    <rect x="341" y="62" width="1" height="1" fill="#fff3d6"/><rect x="337" y="71" width="1" height="1" fill="#fff3d6"/>
+    <!-- far skyline -->
+    <polygon fill="#4b3f6b" points="135,141 135,110 147,110 147,105 160,105 160,112 174,112 174,106 186,106 186,101 201,101 201,110 213,110 213,105 227,105 227,114 240,114 240,103 252,103 252,98 264,98 264,108 279,108 279,103 293,103 293,112 305,112 305,101 320,101 320,110 334,110 334,105 344,105 344,141"/>
+    <g fill="#ffc977">
+      <rect x="190" y="105" width="2" height="2"/><rect x="217" y="108" width="2" height="2"/><rect x="256" y="101" width="2" height="2"/>
+      <rect x="282" y="106" width="2" height="2"/><rect x="309" y="105" width="2" height="2"/>
+    </g>
+    <!-- lamp glow -->
+    <rect x="227" y="92" width="21" height="21" fill="url(#lampGlow)"/>
+    <!-- near-left house -->
+    <polygon points="130,100 165,84 201,100" fill="#2a2230"/>
+    <polygon points="132,99 165,85 198,99" fill="#8c5a5e"/>
+    <rect x="136" y="99" width="59" height="36" fill="#2a2230"/>
+    <rect x="137" y="99" width="57" height="36" fill="#7a5a6c"/>
+    <rect x="143" y="104" width="12" height="12" fill="#2a2230"/><rect x="144" y="105" width="11" height="10" fill="#ffd27a"/><rect x="148" y="105" width="1" height="10" fill="#2a2230"/>
+    <rect x="175" y="104" width="12" height="12" fill="#2a2230"/><rect x="176" y="105" width="11" height="10" fill="#ffd27a"/><rect x="180" y="105" width="1" height="10" fill="#2a2230"/>
+    <rect x="139" y="118" width="51" height="4" fill="#2a2230"/><rect x="140" y="119" width="50" height="3" fill="#4f8f86"/>
+    <rect x="143" y="122" width="21" height="10" fill="#ffe3a0"/><rect x="174" y="122" width="9" height="12" fill="#5a3f4c"/>
+    <!-- tree -->
+    <rect x="264" y="114" width="4" height="20" fill="#4a3542"/>
+    <circle cx="266" cy="107" r="9" fill="#3f5763"/>
+    <circle cx="259" cy="114" r="6" fill="#3f5763"/>
+    <circle cx="273" cy="114" r="6" fill="#3f5763"/>
+    <rect x="265" y="102" width="4" height="4" fill="#4d6a73"/><rect x="257" y="110" width="4" height="3" fill="#4d6a73"/>
+    <!-- right shop -->
+    <rect x="281" y="99" width="64" height="4" fill="#2a2230"/><rect x="282" y="99" width="62" height="3" fill="#6d5878"/>
+    <rect x="285" y="103" width="60" height="32" fill="#2a2230"/><rect x="286" y="103" width="59" height="32" fill="#5e4a6a"/>
+    <rect x="292" y="106" width="14" height="11" fill="#2a2230"/><rect x="293" y="106" width="12" height="9" fill="#ffd27a"/>
+    <rect x="312" y="106" width="14" height="11" fill="#2a2230"/><rect x="312" y="106" width="12" height="9" fill="#ffd27a"/>
+    <rect x="332" y="107" width="7" height="7" fill="#ffeab2"/>
+    <rect x="287" y="118" width="59" height="5" fill="#2a2230"/><rect x="288" y="119" width="57" height="4" fill="#e07a5f"/>
+    <rect x="289" y="119" width="4" height="4" fill="#f6e6c8"/><rect x="300" y="119" width="4" height="4" fill="#f6e6c8"/><rect x="311" y="119" width="4" height="4" fill="#f6e6c8"/><rect x="321" y="119" width="4" height="4" fill="#f6e6c8"/><rect x="332" y="119" width="4" height="4" fill="#f6e6c8"/>
+    <rect x="292" y="123" width="30" height="9" fill="#ffe3a0"/>
+    <!-- street lamp -->
+    <rect x="236" y="103" width="2" height="30" fill="#2f2a3d"/>
+    <rect x="233" y="98" width="9" height="2" fill="#2f2a3d"/>
+    <rect x="233" y="99" width="7" height="4" fill="#ffe7a8"/>
+    <!-- street -->
+    <rect x="135" y="131" width="209" height="3" fill="#7a6a86"/>
+    <rect x="135" y="134" width="209" height="7" fill="#3b3554"/>
+    <g fill="#e9c98c">
+      <rect x="140" y="138" width="5" height="1"/><rect x="154" y="138" width="5" height="1"/><rect x="169" y="138" width="5" height="1"/>
+      <rect x="183" y="138" width="5" height="1"/><rect x="197" y="138" width="5" height="1"/><rect x="211" y="138" width="5" height="1"/>
+      <rect x="225" y="138" width="5" height="1"/><rect x="240" y="138" width="5" height="1"/><rect x="254" y="138" width="5" height="1"/>
+      <rect x="268" y="138" width="5" height="1"/><rect x="282" y="138" width="5" height="1"/><rect x="296" y="138" width="5" height="1"/>
+      <rect x="311" y="138" width="5" height="1"/><rect x="325" y="138" width="5" height="1"/><rect x="339" y="138" width="5" height="1"/>
+    </g>
+    <!-- string lights -->
+    <path d="M135,92 Q240,106 344,91" fill="none" stroke="#2a2230" stroke-width="1"/>
+    <rect x="156" y="96" width="2" height="2" fill="#ffd98a"/><rect x="177" y="98" width="2" height="2" fill="#ffb3a0"/>
+    <rect x="198" y="99" width="2" height="2" fill="#b9f0c9"/><rect x="218" y="100" width="2" height="2" fill="#ffd98a"/>
+    <rect x="240" y="100" width="2" height="2" fill="#ffb3a0"/><rect x="261" y="99" width="2" height="2" fill="#b9f0c9"/>
+    <rect x="281" y="99" width="2" height="2" fill="#ffd98a"/><rect x="303" y="98" width="2" height="2" fill="#ffb3a0"/>
+    <rect x="323" y="95" width="2" height="2" fill="#b9f0c9"/>
+
+    <!-- propped window flap, seen from below (red/cream stripes converge to VP) -->
+    <polygon points="133,55 346,55 322,91 157,91" fill="#2a2230"/>
+    <polygon points="135,56 344,56 321,91 158,91" fill="#ecdcbc"/>
+    <g fill="#c95a50">
+      <polygon points="135,56 146,56 167,91 158,91"/><polygon points="158,56 170,56 185,91 176,91"/>
+      <polygon points="181,56 193,56 203,91 194,91"/><polygon points="205,56 217,56 222,91 212,91"/>
+      <polygon points="228,56 240,56 240,91 231,91"/><polygon points="251,56 263,56 257,91 248,91"/>
+      <polygon points="274,56 286,56 276,91 267,91"/><polygon points="298,56 310,56 294,91 285,91"/>
+      <polygon points="321,56 333,56 312,91 304,91"/>
+    </g>
+    <rect x="151" y="87" width="178" height="4" fill="url(#ceilGlow2)"/>
+    <rect x="156" y="91" width="167" height="1" fill="#2a2230"/>
+    <!-- flap struts -->
+    <line x1="160" y1="91" x2="144" y2="140" stroke="#2a2230" stroke-width="3"/>
+    <line x1="320" y1="91" x2="335" y2="140" stroke="#2a2230" stroke-width="3"/>
+    <line x1="160" y1="91" x2="144" y2="140" stroke="#c9d2d8" stroke-width="1"/>
+    <line x1="320" y1="91" x2="335" y2="140" stroke="#c9d2d8" stroke-width="1"/>
+  </g>
+  <!-- frame rivets -->
+  <g fill="#6f7c84">
+    <rect x="132" y="62" width="1" height="1"/><rect x="132" y="84" width="1" height="1"/><rect x="132" y="106" width="1" height="1"/><rect x="132" y="129" width="1" height="1"/>
+    <rect x="346" y="62" width="1" height="1"/><rect x="346" y="84" width="1" height="1"/><rect x="346" y="106" width="1" height="1"/><rect x="346" y="129" width="1" height="1"/>
+  </g>
+
+  <!-- ================= EXHAUST HOOD + PIPE (left) ================= -->
+  <!-- slim hood tucked under the ceiling -->
+  <polygon points="0,48 72,48 77,62 0,62" fill="#2a2230"/>
+  <rect x="0" y="49" width="71" height="2" fill="#d6dde2"/>
+  <rect x="0" y="51" width="71" height="6" fill="#a9b3ba"/>
+  <polygon points="0,57 71,57 75,61 0,61" fill="#8c979f"/>
+  <rect x="0" y="57" width="71" height="1" fill="#c9d2d8"/>
+  <polygon points="14,51 17,51 15,56 12,56" fill="#c9d2d8"/><polygon points="44,51 47,51 45,56 42,56" fill="#c9d2d8"/>
+  <g fill="#4a5560"><rect x="6" y="60" width="14" height="1"/><rect x="26" y="60" width="14" height="1"/><rect x="46" y="60" width="14" height="1"/></g>
+  <!-- duct pipe -->
+  <path d="M-7,12 C53,11 133,20 176,32 Q193,37 186,44 Q176,50 66,45" fill="none" stroke="#2a2230" stroke-width="11"/>
+  <path d="M-7,12 C53,11 133,20 176,32 Q193,37 186,44 Q176,50 66,45" fill="none" stroke="#8f9ba5" stroke-width="9"/>
+  <path d="M-7,15 C53,13 133,22 174,35 Q188,39 183,44" fill="none" stroke="#5f6a74" stroke-width="2"/>
+  <path d="M-7,10 C53,8 133,17 177,29 Q196,36 189,43" fill="none" stroke="#c9d2d8" stroke-width="2"/>
+  <rect x="54" y="39" width="14" height="10" fill="#2a2230"/><rect x="55" y="40" width="12" height="8" fill="#6f7a83"/><rect x="55" y="40" width="12" height="1" fill="#c9d2d8"/>
+
+  <!-- ================= RIGHT PILLAR + CAB OPENING ================= -->
+  <rect x="389" y="46" width="37" height="193" fill="#8b96a0"/>
+  <rect x="389" y="46" width="37" height="5" fill="#6f7a83"/>
+  <rect x="400" y="84" width="22" height="38" fill="#2a2230"/><rect x="401" y="85" width="20" height="36" fill="#c9d2d8"/><rect x="404" y="88" width="15" height="31" fill="#e6ecef"/>
+  <rect x="394" y="51" width="2" height="188" fill="#6f7a83"/>
+  <!-- seat -->
+  <rect x="395" y="104" width="18" height="12" fill="#2a2230"/><rect x="396" y="105" width="16" height="11" fill="#6c7680"/>
+  <rect x="391" y="114" width="25" height="69" fill="#2a2230"/><rect x="392" y="115" width="23" height="67" fill="#6c7680"/>
+  <rect x="395" y="119" width="4" height="59" fill="#9aa6b0"/><rect x="410" y="117" width="4" height="64" fill="#5f6973"/>
+  <rect x="390" y="177" width="36" height="15" fill="#2a2230"/><rect x="390" y="178" width="36" height="13" fill="#5f6973"/><rect x="390" y="178" width="36" height="2" fill="#8c979f"/>
+  <rect x="396" y="191" width="27" height="23" fill="#4a5560"/>
+  <rect x="389" y="214" width="37" height="26" fill="#4f6573"/>
+  <!-- pillar -->
+  <rect x="347" y="46" width="43" height="193" fill="#2a2230"/>
+  <rect x="348" y="46" width="41" height="193" fill="#39414a"/>
+  <rect x="348" y="46" width="3" height="193" fill="#5a646e"/>
+  <rect x="383" y="46" width="4" height="193" fill="#2f363e"/>
+  <rect x="367" y="124" width="5" height="14" fill="#5a646e"/><rect x="368" y="125" width="4" height="12" fill="#8c979f"/>
+
+  <!-- ================= PREP COUNTER ================= -->
+  <rect x="0" y="141" width="348" height="28" fill="#2a2230"/>
+  <rect x="0" y="142" width="347" height="26" fill="#c3ccd2"/>
+  <rect x="0" y="142" width="347" height="2" fill="#8f9aa2"/>
+  <rect x="0" y="146" width="347" height="2" fill="url(#steelHi)"/>
+  <rect x="0" y="153" width="347" height="5" fill="url(#steelLo)"/>
+  <rect x="133" y="147" width="213" height="5" fill="url(#warmSpill)"/>
+  <rect x="0" y="164" width="347" height="1" fill="#e6ecef"/>
+  <rect x="0" y="165" width="347" height="3" fill="#8f9aa2"/>
+  <!-- subtle counter wear -->
+  <g fill="#aab4bb">
+    <rect x="30" y="150" width="4" height="1"/><rect x="34" y="151" width="3" height="1"/>
+    <rect x="88" y="159" width="5" height="1"/><rect x="180" y="149" width="3" height="1"/><rect x="183" y="150" width="2" height="1"/>
+    <rect x="140" y="164" width="2" height="1"/><rect x="226" y="160" width="3" height="1"/>
+  </g>
+  <rect x="62" y="157" width="8" height="2" fill="#b7c0c6"/><rect x="64" y="156" width="4" height="1" fill="#b7c0c6"/>
+
+  <!-- flush built-in 2-burner cooktop, level with the counter -->
+  <polygon points="255,146 319,146 323,161 251,161" fill="#8f9aa2"/>
+  <polygon points="256,147 318,147 321,160 253,160" fill="#2a2230"/>
+  <polygon points="257,148 317,148 320,159 254,159" fill="#3a3742"/>
+  <rect x="258" y="148" width="58" height="1" fill="#55525e"/>
+  <rect x="252" y="161" width="70" height="1" fill="#e6ecef"/>
+  <!-- burner rings -->
+  <ellipse cx="271" cy="154" rx="11" ry="4" fill="#5a5764"/>
+  <ellipse cx="271" cy="154" rx="9" ry="3" fill="#2d2b33"/>
+  <ellipse cx="271" cy="154" rx="5" ry="2" fill="#47444f"/>
+  <rect x="270" y="154" width="2" height="1" fill="#6a6774"/>
+  <ellipse cx="303" cy="154" rx="11" ry="4" fill="#5a5764"/>
+  <ellipse cx="303" cy="154" rx="9" ry="3" fill="#2d2b33"/>
+  <ellipse cx="303" cy="154" rx="5" ry="2" fill="#47444f"/>
+  <rect x="302" y="154" width="2" height="1" fill="#6a6774"/>
+  <!-- low grate stubs -->
+  <g fill="#6a6774">
+    <rect x="271" y="150" width="1" height="1"/><rect x="271" y="158" width="1" height="1"/><rect x="260" y="154" width="2" height="1"/><rect x="281" y="154" width="2" height="1"/>
+    <rect x="303" y="150" width="1" height="1"/><rect x="303" y="158" width="1" height="1"/><rect x="292" y="154" width="2" height="1"/><rect x="313" y="154" width="2" height="1"/>
+  </g>
+  <!-- glass glint -->
+  <rect x="284" y="150" width="4" height="1" fill="#55525e"/><rect x="286" y="151" width="3" height="1" fill="#55525e"/>
+  <!-- corrugated front -->
+  <rect x="0" y="169" width="347" height="39" fill="url(#corr)"/>
+  <rect x="0" y="169" width="347" height="1" fill="#2a2230"/>
+  <rect x="0" y="170" width="347" height="2" fill="#7f8a92"/>
+  <!-- cooktop control strip on the front edge -->
+  <rect x="252" y="170" width="70" height="9" fill="#2a2230"/>
+  <rect x="253" y="171" width="68" height="7" fill="#3a3742"/>
+  <rect x="253" y="171" width="68" height="1" fill="#55525e"/>
+  <rect x="263" y="172" width="6" height="5" fill="#2a2230"/><rect x="264" y="173" width="4" height="3" fill="#d9d4cc"/><rect x="265" y="173" width="1" height="2" fill="#2a2230"/>
+  <rect x="306" y="172" width="6" height="5" fill="#2a2230"/><rect x="307" y="173" width="4" height="3" fill="#d9d4cc"/><rect x="309" y="173" width="1" height="2" fill="#2a2230"/>
+  <rect x="286" y="174" width="2" height="1" fill="#d9483f"/>
+  <rect x="0" y="204" width="347" height="4" fill="#5f6a74"/>
+  <rect x="0" y="208" width="347" height="1" fill="#2a2230"/>
+
+  <!-- ================= FLOOR ================= -->
+  <rect x="0" y="209" width="348" height="31" fill="#5e7a8a"/>
+  <rect x="0" y="209" width="348" height="3" fill="#3e5260"/>
+  <g clip-path="url(#floor)" stroke="#52707f" stroke-width="1">
+    <line x1="233" y1="121" x2="-355" y2="240"/><line x1="233" y1="121" x2="-124" y2="240"/>
+    <line x1="233" y1="121" x2="106" y2="240"/><line x1="233" y1="121" x2="337" y2="240"/>
+    <line x1="233" y1="121" x2="568" y2="240"/>
+    <line x1="0" y1="220" x2="348" y2="220"/><line x1="0" y1="233" x2="348" y2="233"/>
+  </g>
+</svg>

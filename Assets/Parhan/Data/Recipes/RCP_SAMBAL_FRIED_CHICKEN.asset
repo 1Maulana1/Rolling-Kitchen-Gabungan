@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13f5cb43ea7eac84a8ac91339e2e3482, type: 3}
+  m_Name: RCP_SAMBAL_FRIED_CHICKEN
+  m_EditorClassIdentifier: Assembly-CSharp::RollingKitchenParhan.Data.RecipeData
+  id: RCP_SAMBAL_FRIED_CHICKEN
+  displayName: Sambal Fried Chicken
+  utensil: {fileID: 11400000, guid: 8d805b88874ea744b97f020c29e28ac8, type: 2}
+  ingredients:
+  - {fileID: 11400000, guid: bfad8011ba67bd448ad62510ddd92680, type: 2}
+  - {fileID: 11400000, guid: f3640acf3b71a2146ba176bb6e730791, type: 2}
+  - {fileID: 11400000, guid: e9ab90ed771f77a4ca70ffa9d7daf9b7, type: 2}
+  output: {fileID: 11400000, guid: dee460b479bfe03488f010a0bf87a92c, type: 2}
+  isSecret: 0
+  qteDifficulty: 2

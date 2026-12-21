@@ -149,3 +149,7 @@ ignore.conf
 /Assets/Screenshots.meta
 # Salinan cadangan Unity Version Control
 *.private.0
+
+# Tangkapan layar uji (proyek gabungan)
+/Captures/
+

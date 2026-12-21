@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3bc97d19730549b8bcab3052c253cfbf, type: 3}
+  m_Name: GameSounds
+  m_EditorClassIdentifier: 
+  hover: {fileID: 8300000, guid: 8a92c7e615e125c4cb5d895375a39ede, type: 3}
+  hoverVolume: 0.8
+  walkClip: {fileID: 8300000, guid: bcb151412d24ce442b57eebaa7743e19, type: 3}
+  footstepVolume: 0.142
+  pickUp:
+    clip: {fileID: 8300000, guid: ee1272d38fc85024cbd4a0ffc59f3cb6, type: 3}
+    volume: 0.8
+  drop:
+    clip: {fileID: 8300000, guid: e44c4a97e7947f5439b69fead4d17505, type: 3}
+    volume: 0.8
+  frying:
+    clip: {fileID: 8300000, guid: 1f768ab897b08f64fbc629cdbb015718, type: 3}
+    volume: 0.6
+  boiling:
+    clip: {fileID: 8300000, guid: 6325133e31be8cb4eb7d58e2abcdb40e, type: 3}
+    volume: 0.6
+  correct:
+    clip: {fileID: 8300000, guid: fc2223bffd7ae0b44a277bf17f66a9f1, type: 3}
+    volume: 0.8
+  wrong:
+    clip: {fileID: 8300000, guid: 4106534b0d9f2394bbbbf30ee02360f6, type: 3}
+    volume: 0.8
+  dishReady:
+    clip: {fileID: 8300000, guid: 4eaa63ef85435504697ff1c7d086ec6e, type: 3}
+    volume: 0.9
+  customerArrive:
+    clip: {fileID: 8300000, guid: 880eca41b17c6b44bbfb20c6939fc7a2, type: 3}
+    volume: 0.8
+  customerHappy:
+    clip: {fileID: 8300000, guid: d852703df4e461e409671ab2ad4dca3e, type: 3}
+    volume: 0.8
+  customerAngry:
+    clip: {fileID: 8300000, guid: 7de791c960bae974c9785212784e9340, type: 3}
+    volume: 0.8
+  patienceLow:
+    clip: {fileID: 8300000, guid: 8a5051e77c35ffc418117b71e8d63dc7, type: 3}
+    volume: 0.7
+  coin:
+    clip: {fileID: 8300000, guid: 8aba411265ac4a0439eb42b4edd414a8, type: 3}
+    volume: 0.8

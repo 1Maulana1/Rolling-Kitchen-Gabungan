@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d36ca0d797d09e41bb555baed042902, type: 3}
+  m_Name: STALL_SPECIALTY
+  m_EditorClassIdentifier: Assembly-CSharp::RollingKitchenParhan.Data.MarketStallData
+  id: STALL_SPECIALTY
+  displayName: Specialty & Dry Goods
+  sprite: {fileID: 21300000, guid: cb30566343e89fc4e90cf1b52a130d1e, type: 3}
+  category: 4
+  goods: []
+  interactPrompt: '[E] Lihat Barang Langka'
+  description: Dry goods, recipe scrolls and curiosities for kitchen experiments.
+  footprint:
+    serializedVersion: 2
+    x: -3.7
+    y: 0
+    width: 7.4
+    height: 2.4
+  interactArea:
+    serializedVersion: 2
+    x: -3.2
+    y: -2.2
+    width: 6.4
+    height: 3.2
+  promptOffset: {x: 0, y: 8}
