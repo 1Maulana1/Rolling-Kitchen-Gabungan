@@ -4764,9 +4764,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: afde3089e50639342a28a501a5340d6f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RollingKitchen.Door
-  target: 3
-  label: Ke Food Truck
-  openInPagi: 0
+  target: 5
+  spawnId: HomeFoodTruck
+  label: Ke food truck
+  openInPagi: 1
   openInSiangSore: 1
   openInMalam: 1
   teksBuka: 'E: {0}'
@@ -7939,11 +7940,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: afde3089e50639342a28a501a5340d6f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RollingKitchen.Door
-  target: 2
-  label: Pergi ke Pasar
+  target: 5
+  spawnId: HomeDoor
+  label: Keluar rumah
   openInPagi: 1
-  openInSiangSore: 0
-  openInMalam: 0
+  openInSiangSore: 1
+  openInMalam: 1
   teksBuka: 'E: {0}'
   teksTutup: '{0} (belum bisa sekarang)'
 --- !u!1 &2011879374

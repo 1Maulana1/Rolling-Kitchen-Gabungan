@@ -184,12 +184,18 @@ namespace RollingKitchen
             }
         }
 
-        /// <summary>Tombol "Selesai Belanja": lanjut ke fase berikutnya dan kembali ke Rumah.</summary>
+        [Header("Keluar pasar")]
+        [Tooltip("Scene setelah Selesai Belanja. City = kembali ke kota, di depan lapak pasar.")]
+        [SerializeField] private GameScene sceneSetelahBelanja = GameScene.City;
+        [Tooltip("Id PlayerSpawnPoint di scene tujuan.")]
+        [SerializeField] private string spawnSetelahBelanja = "CityMarket";
+
+        /// <summary>Tombol "Selesai Belanja": lanjut ke fase berikutnya dan kembali ke kota.</summary>
         public void FinishShopping()
         {
             if (gm == null) return;
             gm.AdvancePhase();
-            SceneLoader.Load(GameScene.Rumah);
+            SceneLoader.Load(sceneSetelahBelanja, spawnSetelahBelanja);
         }
     }
 }

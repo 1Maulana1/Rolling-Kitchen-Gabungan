@@ -37,7 +37,8 @@ namespace RollingKitchen
             // Petunjuk disembunyikan saat panel/cutscene/menu jeda terbuka (isinya diperbarui tiap scene dimuat).
             if (!box) return;
             bool hide = DialogueOverlay.IsOpen || InfoPanel.IsOpen || PauseMenu.IsPaused || OptionsMenu.IsOpen
-                        || GameInput.Locked; // panel pedagang, Toko Alat, Eksperimen Dapur sedang terbuka
+                        || GameInput.Locked // panel pedagang, Toko Alat, Eksperimen Dapur sedang terbuka
+                        || GameplayInputLock.IsLocked || ConfirmationModal.AnyOpen; // menu/popup versi kota
             var cg = box.GetComponent<CanvasGroup>();
             cg.alpha = hide ? 0f : 1f;
         }
@@ -45,7 +46,8 @@ namespace RollingKitchen
         private void Show(string scene)
         {
             var gm = GameManager.Instance;
-            bool playable = scene == nameof(GameScene.Rumah) || scene == nameof(GameScene.Pasar) || scene == nameof(GameScene.FoodTruck);
+            bool playable = scene == nameof(GameScene.Rumah) || scene == nameof(GameScene.Pasar) || scene == nameof(GameScene.FoodTruck)
+                            || scene == nameof(GameScene.Home) || scene == nameof(GameScene.City);
             if (gm == null || !playable) { box.SetActive(false); return; }
 
             string notice = scene == nameof(GameScene.Rumah) && gm.Phase == GamePhase.Pagi ? SpoilNotice(gm) : "";
@@ -81,6 +83,8 @@ namespace RollingKitchen
         {
             if (scene == nameof(GameScene.Pasar)) return texts.pasar;
             if (scene == nameof(GameScene.FoodTruck)) return texts.foodTruck;
+            if (scene == nameof(GameScene.Home)) return texts.halaman;
+            if (scene == nameof(GameScene.City)) return gm.Phase == GamePhase.Pagi ? texts.kotaPagi : texts.kotaBuka;
             switch (gm.Phase)
             {
                 case GamePhase.Pagi: return texts.rumahPagi;

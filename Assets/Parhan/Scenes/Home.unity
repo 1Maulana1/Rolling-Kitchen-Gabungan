@@ -7099,6 +7099,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PauseMenu
       objectReference: {fileID: 0}
+    - target: {fileID: 1414688919522407317, guid: f1cfd39501079934d8d374d7a659a8b4, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7217213851078152710, guid: f1cfd39501079934d8d374d7a659a8b4, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -12363,7 +12367,7 @@ MonoBehaviour:
   offsetX: 0.5
   offsetY: 2
   worldCamera: {fileID: 0}
-  sceneTujuan: Inside-Home
+  sceneTujuan: Rumah
   tombolInteraksi: 101
   spawnIdTujuan: 
 --- !u!61 &1455317158

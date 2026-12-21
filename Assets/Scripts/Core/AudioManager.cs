@@ -134,7 +134,13 @@ namespace RollingKitchen
             bool night = false;
             if (scene == nameof(GameScene.TitleScreen)) music = lib.titleScreen;
             else if (scene == nameof(GameScene.Pasar)) { music = lib.pagi; amb = lib.suaraPasar; }
-            else if (scene == nameof(GameScene.Rumah))
+            else if (scene == nameof(GameScene.City))
+            {
+                // Kota versi Parhan: suasana pasar di pagi hari, selebihnya musik siang/sore atau jangkrik.
+                music = phase == GamePhase.Pagi ? lib.pagi : phase == GamePhase.SiangSore ? lib.siangSore : null;
+                amb = phase == GamePhase.Pagi ? lib.suaraPasar : phase == GamePhase.Malam ? lib.jangkrikMalam : null;
+            }
+            else if (scene == nameof(GameScene.Rumah) || scene == nameof(GameScene.Home))
             {
                 music = phase == GamePhase.Pagi ? lib.pagi : lib.siangSore;
                 if (phase == GamePhase.Malam) amb = lib.jangkrikMalam;

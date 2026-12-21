@@ -16,17 +16,72 @@ namespace RollingKitchenParhan.Economy
     /// <summary>
     /// Uang, hari, fase waktu, dan stok bahan yang dibawa antar-scene.
     /// Hidup selama sesi Play; disimpan ke slot aktif lewat <see cref="SaveToActiveSlot"/>.
+    ///
+    /// Proyek gabungan: bila GameManager versi lokal ada (permainan dimulai dari TitleScreen),
+    /// uang, hari, fase, target, dan simpanan dibaca dari dan ditulis ke GameManager itu,
+    /// jadi HUD dan menu versi kota selalu sama dengan versi lokal. Tanpa GameManager
+    /// (scene Parhan diuji langsung) kelas ini memakai datanya sendiri seperti semula.
+    /// Stok bahan (<see cref="Inventory"/>) tetap milik versi Parhan.
     /// </summary>
     public static class GameEconomy
     {
+        // ---------- Jembatan ke GameManager versi lokal ----------
+
+        private static RollingKitchen.GameManager hookedGm;
+        private static int lastGmMoney;
+
+        /// <summary>GameManager versi lokal, atau null bila tidak ada. Event-nya diteruskan ke event kelas ini.</summary>
+        private static RollingKitchen.GameManager Gm
+        {
+            get
+            {
+                var gm = RollingKitchen.GameManager.Instance;
+                if (gm != hookedGm) Hook(gm);
+                return gm;
+            }
+        }
+
+        public static bool UsesLocalGame => Gm != null;
+
+        private static void Hook(RollingKitchen.GameManager gm)
+        {
+            if (hookedGm != null)
+            {
+                hookedGm.MoneyChanged -= OnGmMoney;
+                hookedGm.DayChanged -= OnGmDay;
+                hookedGm.PhaseChanged -= OnGmPhase;
+                hookedGm.GameEnded -= OnGmEnded;
+            }
+            hookedGm = gm;
+            if (gm == null) return;
+            lastGmMoney = gm.Money;
+            gm.MoneyChanged += OnGmMoney;
+            gm.DayChanged += OnGmDay;
+            gm.PhaseChanged += OnGmPhase;
+            gm.GameEnded += OnGmEnded;
+        }
+
+        // GameManager mengirim total uang; event versi Parhan mengirim selisihnya.
+        private static void OnGmMoney(int total)
+        {
+            int delta = total - lastGmMoney;
+            lastGmMoney = total;
+            CashChanged?.Invoke(delta);
+        }
+
+        private static void OnGmDay(int d) => DayChanged?.Invoke(d);
+        private static void OnGmPhase(RollingKitchen.GamePhase p) => PhaseChanged?.Invoke((GamePhase)(int)p);
+        private static void OnGmEnded(RollingKitchen.GameOutcome o) => GameEnded?.Invoke((GameOutcome)(int)o);
+
         public const int DefaultStartingCash = 100;
         public const int DefaultTruckCapacity = 50;
 
         // Aturan progres & target (7 hari / 1 minggu)
-        public static int TotalDays { get; set; } = 7;
-        public static int DailyTarget { get; set; } = 100;
-        public static int FinalTarget { get; set; } = 700;
-        public static int MaxFailedDays { get; set; } = 2;
+        private static int totalDays = 7, dailyTarget = 100, finalTarget = 700, maxFailedDays = 2;
+        public static int TotalDays { get { var g = Gm; return g != null ? g.TotalDays : totalDays; } set => totalDays = value; }
+        public static int DailyTarget { get { var g = Gm; return g != null ? g.DailyTarget : dailyTarget; } set => dailyTarget = value; }
+        public static int FinalTarget { get { var g = Gm; return g != null ? g.FinalTarget : finalTarget; } set => finalTarget = value; }
+        public static int MaxFailedDays { get { var g = Gm; return g != null ? g.MaxFailedDays : maxFailedDays; } set => maxFailedDays = value; }
 
         public const float Star1Threshold = 1.0f;
         public const float Star2Threshold = 1.25f;
@@ -48,13 +103,13 @@ namespace RollingKitchenParhan.Economy
         private static int startedSlot = -1;
 
         public static bool IsStarted { get; private set; }
-        public static int Cash { get { EnsureStarted(); return cash; } }
-        public static int Day { get { EnsureStarted(); return day; } }
-        public static GamePhase Phase { get { EnsureStarted(); return phase; } }
-        public static GameOutcome Outcome { get { EnsureStarted(); return outcome; } }
-        public static int TodayRevenue { get { EnsureStarted(); return revenueToday; } }
-        public static int TodayNetEarnings => Cash - cashAtDayStart;
-        public static int FailedDays { get { EnsureStarted(); return failedDays; } }
+        public static int Cash { get { var g = Gm; if (g != null) return g.Money; EnsureStarted(); return cash; } }
+        public static int Day { get { var g = Gm; if (g != null) return g.Day; EnsureStarted(); return day; } }
+        public static GamePhase Phase { get { var g = Gm; if (g != null) return (GamePhase)(int)g.Phase; EnsureStarted(); return phase; } }
+        public static GameOutcome Outcome { get { var g = Gm; if (g != null) return (GameOutcome)(int)g.Outcome; EnsureStarted(); return outcome; } }
+        public static int TodayRevenue { get { var g = Gm; if (g != null) return g.TodayRevenue; EnsureStarted(); return revenueToday; } }
+        public static int TodayNetEarnings { get { var g = Gm; return g != null ? g.TodayEarnings : Cash - cashAtDayStart; } }
+        public static int FailedDays { get { var g = Gm; if (g != null) return g.FailedDays; EnsureStarted(); return failedDays; } }
         public static PantryInventory Inventory { get { EnsureStarted(); return inventory; } }
         public static int TruckCapacity { get; set; } = DefaultTruckCapacity;
         public static bool StockFull => Inventory.TotalCount >= TruckCapacity;
@@ -87,6 +142,8 @@ namespace RollingKitchenParhan.Economy
             inventory.Clear();
             inventory.Today = 1;
             TruckCapacity = DefaultTruckCapacity;
+            totalDays = 7; dailyTarget = 100; finalTarget = 700; maxFailedDays = 2;
+            hookedGm = null;
             CashChanged = null;
             DayChanged = null;
             PhaseChanged = null;
@@ -124,6 +181,8 @@ namespace RollingKitchenParhan.Economy
 
         public static void AddCash(int delta)
         {
+            var g = Gm;
+            if (g != null) { g.AddMoney(delta); return; }
             EnsureStarted();
             if (delta == 0) return;
             cash += delta;
@@ -133,6 +192,8 @@ namespace RollingKitchenParhan.Economy
         /// <summary>Dipanggil saat menjual masakan ke pelanggan (dihitung sebagai poin bintang harian).</summary>
         public static void AddRevenue(int amount)
         {
+            var g = Gm;
+            if (g != null) { g.AddRevenue(amount); return; }
             EnsureStarted();
             if (amount <= 0) return;
             revenueToday += amount;
@@ -142,6 +203,8 @@ namespace RollingKitchenParhan.Economy
         /// <summary>Memajukan fase: Pagi -> SiangSore -> Malam. Setelah Malam, memanggil EndDay().</summary>
         public static void AdvancePhase()
         {
+            var g = Gm;
+            if (g != null) { g.AdvancePhase(); return; }
             EnsureStarted();
             if (outcome != GameOutcome.Berjalan) return;
 
@@ -156,6 +219,13 @@ namespace RollingKitchenParhan.Economy
 
         public static void SetPhase(GamePhase newPhase)
         {
+            var g = Gm;
+            if (g != null)
+            {
+                // GameManager hanya bisa maju fase; mundur fase diabaikan.
+                while (g.Outcome == RollingKitchen.GameOutcome.Berjalan && (int)g.Phase < (int)newPhase) g.AdvancePhase();
+                return;
+            }
             EnsureStarted();
             if (phase == newPhase) return;
             phase = newPhase;
@@ -176,6 +246,19 @@ namespace RollingKitchenParhan.Economy
         /// <summary>Menutup hari berjalan, menghitung bintang & bonus, lalu maju ke hari berikutnya.</summary>
         public static List<KeyValuePair<string, int>> EndDay()
         {
+            var g = Gm;
+            if (g != null)
+            {
+                LastDayNumber = g.Day;
+                g.EndDay();
+                LastDayRevenue = g.LastDayRevenue;
+                LastDayNet = g.LastDayNet;
+                LastDayStars = g.LastDayStars;
+                LastDayBonus = g.LastDayBonus;
+                var list = new List<KeyValuePair<string, int>>();
+                foreach (var s in g.SpoiledToday) if (s.Key != null) list.Add(new KeyValuePair<string, int>(s.Key.displayName, s.Value));
+                return list;
+            }
             EnsureStarted();
             if (outcome != GameOutcome.Berjalan) return new List<KeyValuePair<string, int>>();
 
@@ -313,6 +396,8 @@ namespace RollingKitchenParhan.Economy
 
         public static bool SaveToActiveSlot()
         {
+            var g = Gm;
+            if (g != null) return g.SaveCurrent();
             int slot = SaveSlotStore.ActiveSlot;
             if (!SaveSlotStore.IsValid(slot) || !IsStarted) return false;
             if (!SaveSlotStore.TryLoad(slot, out SaveSlotData data)) data = new SaveSlotData();

@@ -30,7 +30,8 @@ namespace RollingKitchen
         private static bool SceneAllowsPause()
         {
             string s = SceneManager.GetActiveScene().name;
-            return s == nameof(GameScene.Rumah) || s == nameof(GameScene.Pasar) || s == nameof(GameScene.FoodTruck);
+            return s == nameof(GameScene.Rumah) || s == nameof(GameScene.Pasar) || s == nameof(GameScene.FoodTruck)
+                || s == nameof(GameScene.Home) || s == nameof(GameScene.City);
         }
 
         private void OnEnable() => SceneManager.activeSceneChanged += OnSceneChanged;
@@ -48,10 +49,11 @@ namespace RollingKitchen
 
             if (IsPaused) Resume();
             // Bila frame lalu ada panel terbuka, Esc kali ini milik panel itu (menutupnya), bukan menu jeda.
-            else if (!lockedLastFrame && !GameInput.Locked && SceneAllowsPause()) Pause();
+            else if (!lockedLastFrame && !GameInput.Locked && !GameplayInputLock.IsLocked && SceneAllowsPause()) Pause();
         }
 
-        private void LateUpdate() => lockedLastFrame = GameInput.Locked && !IsPaused;
+        // Panel versi kota (menu food truck, popup konfirmasi) memakai GameplayInputLock, bukan GameInput.
+        private void LateUpdate() => lockedLastFrame = (GameInput.Locked || GameplayInputLock.IsLocked || ConfirmationModal.AnyOpen) && !IsPaused;
 
         public void Pause()
         {
@@ -59,6 +61,7 @@ namespace RollingKitchen
             IsPaused = true;
             Time.timeScale = 0f;
             GameInput.Locked = true;
+            GameplayInputLock.Lock(this); // pemain versi kota ikut berhenti
             RefreshLabels();
             root.SetActive(true);
         }
@@ -69,6 +72,7 @@ namespace RollingKitchen
             IsPaused = false;
             Time.timeScale = 1f;
             GameInput.Locked = false;
+            GameplayInputLock.Unlock(this);
             root.SetActive(false);
         }
 

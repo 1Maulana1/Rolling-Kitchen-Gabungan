@@ -166,6 +166,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PauseMenu
       objectReference: {fileID: 0}
+    - target: {fileID: 1414688919522407317, guid: f1cfd39501079934d8d374d7a659a8b4, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7217213851078152710, guid: f1cfd39501079934d8d374d7a659a8b4, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -1688,6 +1692,10 @@ PrefabInstance:
       propertyPath: sortAgainstPlayer
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1038443362193686861, guid: 51857c8a46a06a6489bf2ac970efb91c, type: 3}
+      propertyPath: confirmationModal
+      value: 
+      objectReference: {fileID: 761376250}
     - target: {fileID: 2209567631229858475, guid: 51857c8a46a06a6489bf2ac970efb91c, type: 3}
       propertyPath: m_SortingOrder
       value: 172
@@ -6070,6 +6078,10 @@ PrefabInstance:
       propertyPath: m_SortingOrder
       value: 2001
       objectReference: {fileID: 0}
+    - target: {fileID: 7145948677659715143, guid: 99f7431c8975f5648b7c9f8092f6134f, type: 3}
+      propertyPath: confirmationModal
+      value: 
+      objectReference: {fileID: 761376250}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -55303,6 +55315,52 @@ Transform:
   - {fileID: 844763156}
   m_Father: {fileID: 5850345}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1129249730
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1129249732}
+  - component: {fileID: 1129249731}
+  m_Layer: 0
+  m_Name: SpawnPoint_CityMarket
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1129249731
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1129249730}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2130e140ef3d41d418c143a39efb0dcb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerSpawnPoint
+  spawnId: CityMarket
+  playerTag: Player
+--- !u!4 &1129249732
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1129249730}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.86, y: -20.6, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1170947314
 GameObject:
   m_ObjectHideFlags: 0
@@ -56445,6 +56503,10 @@ PrefabInstance:
       propertyPath: m_SortingOrder
       value: 2000
       objectReference: {fileID: 0}
+    - target: {fileID: 5980476126698938575, guid: 38899c2f95bba324ead0dcb300e1a4a7, type: 3}
+      propertyPath: confirmationModal
+      value: 
+      objectReference: {fileID: 761376250}
     - target: {fileID: 6909342034926489453, guid: 38899c2f95bba324ead0dcb300e1a4a7, type: 3}
       propertyPath: m_Name
       value: STALL_PRODUCE
@@ -63309,13 +63371,17 @@ MonoBehaviour:
   closeButton: {fileID: 637035430}
   closeMenuKey: 27
   goHome:
-    sceneName: Inside-Home
-    spawnId: 
-    confirmMessage: Apakah kamu yakin ingin pulang ke rumah?
+    sceneName: Home
+    spawnId: HomeFoodTruck
+    confirmMessage: Bawa food truck pulang ke rumah?
   startWork:
-    sceneName: Inside-FoodTruck
+    sceneName: FoodTruck
     spawnId: 
     confirmMessage: Apakah kamu yakin ingin mulai bekerja dan berjualan sekarang?
+  closedInMorning: 1
+  closedInMorningMessage: 'Food truck baru buka siang.
+
+    Pagi ini belanja bahan dulu di pasar.'
   confirmationModal: {fileID: 761376250}
   returnToMenuOnCancel: 1
   onBeforeGoHome:
@@ -63895,6 +63961,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: STALL_SPICES
       objectReference: {fileID: 0}
+    - target: {fileID: 6733246302558491837, guid: df0c1facdb271ea4299f4cd9a2c0a1c2, type: 3}
+      propertyPath: confirmationModal
+      value: 
+      objectReference: {fileID: 761376250}
     - target: {fileID: 7424077616594195015, guid: df0c1facdb271ea4299f4cd9a2c0a1c2, type: 3}
       propertyPath: m_Size.x
       value: 7.6
@@ -65203,6 +65273,7 @@ MonoBehaviour:
   recapTitleText: {fileID: 0}
   recapDetailText: {fileID: 0}
   continueNextDayButton: {fileID: 0}
+  autoFitRecapText: 1
   onPhaseAdvanced:
     m_PersistentCalls:
       m_Calls: []
@@ -67669,6 +67740,7 @@ SceneRoots:
   - {fileID: 738106224}
   - {fileID: 527176841}
   - {fileID: 957980090}
+  - {fileID: 1129249732}
   - {fileID: 84023641}
   - {fileID: 250901176}
   - {fileID: 643467561}

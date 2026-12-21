@@ -41,6 +41,12 @@ public class FoodTruckCityMenu : PlayerInteractZone2D
         confirmMessage = "Apakah kamu yakin ingin mulai bekerja dan berjualan sekarang?"
     };
 
+    [Header("Aturan fase (proyek gabungan)")]
+    [Tooltip("Food truck hanya buka Siang-Sore dan Malam, sama seperti pintu food truck di Rumah versi lokal.")]
+    [SerializeField] private bool closedInMorning = true;
+    [TextArea(2, 4)]
+    [SerializeField] private string closedInMorningMessage = "Food truck baru buka siang.\nPagi ini belanja bahan dulu di pasar.";
+
     [Header("Confirmation")]
     [SerializeField] private ConfirmationModal confirmationModal;
     [Tooltip("After 'Tidak', show the choice menu again instead of closing everything.")]
@@ -134,7 +140,28 @@ public class FoodTruckCityMenu : PlayerInteractZone2D
     }
 
     public void ChooseGoHome() => Choose(goHome, onBeforeGoHome);
-    public void ChooseStartWork() => Choose(startWork, onBeforeStartWork);
+    public void ChooseStartWork()
+    {
+        if (closedInMorning && RollingKitchenParhan.Economy.GameEconomy.Phase == RollingKitchenParhan.Economy.GamePhase.Pagi)
+        {
+            ShowClosedInMorning();
+            return;
+        }
+        Choose(startWork, onBeforeStartWork);
+    }
+
+    // Pesan saja: kedua tombol kembali ke menu pilihan.
+    private void ShowClosedInMorning()
+    {
+        if (!menuOpen || awaitingConfirm || confirmationModal == null) return;
+        awaitingConfirm = true;
+        choicePanel.SetActive(false);
+        if (!confirmationModal.Show(closedInMorningMessage, OnConfirmCancelled, OnConfirmCancelled, "Oke", "Tutup"))
+        {
+            awaitingConfirm = false;
+            choicePanel.SetActive(true);
+        }
+    }
 
     private void Choose(Destination destination, UnityEvent beforeLoad)
     {

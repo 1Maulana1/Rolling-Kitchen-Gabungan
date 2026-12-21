@@ -18,14 +18,22 @@ namespace RollingKitchen
 
         [Header("Tutorial (hari 1-2)")]
         [TextArea(2, 4)] public string pasar =
-            "Dekati lapak dan tekan E untuk belanja. Toko Alat ada di ruko kanan atas. Klik \"Selesai Belanja\" untuk pulang.";
+            "Dekati lapak dan tekan E untuk belanja. Toko Alat ada di ruko kanan atas. Klik \"Selesai Belanja\" untuk kembali ke kota.";
         [TextArea(2, 4)] public string foodTruck =
             "Seret bahan ke alat > tekan huruf QTE > seret alat ke wadah > seret hidangan ke pelanggan. Kain ke alat kotor. (Klik juga bisa.)";
         [TextArea(2, 4)] public string rumahPagi =
-            "Pagi: belanja bahan di Pasar lewat pintu KIRI. Papan target dan buku resep ada di ruang tamu.";
+            "Pagi: keluar lewat pintu KIRI, bawa food truck ke kota, lalu belanja di lapak pasar. Papan target dan buku resep ada di ruang tamu.";
         [TextArea(2, 4)] public string rumahSiangSore =
-            "Siang/Sore: servis ringan di Food Truck lewat pintu KANAN. Kompor di dapur untuk eksperimen resep spesial.";
+            "Siang/Sore: pintu KANAN ke food truck, lalu di kota pilih Mulai Bekerja. Kompor di dapur untuk eksperimen resep spesial.";
         [TextArea(2, 4)] public string rumahMalam =
-            "Malam: servis utama di Food Truck (pintu KANAN). Setelahnya hari ditutup dan disimpan.";
+            "Malam: pintu KANAN ke food truck, lalu di kota pilih Mulai Bekerja untuk servis utama. Setelahnya hari ditutup dan disimpan.";
+
+        [Header("Tutorial dunia kota (scene versi Parhan)")]
+        [TextArea(2, 4)] public string halaman =
+            "Halaman rumah: masuk lewat pintu rumah, atau dekati food truck dan tekan E untuk pergi ke kota.";
+        [TextArea(2, 4)] public string kotaPagi =
+            "Kota (pagi): lapak pasar ada di bawah, dekati dan tekan E untuk belanja. Food truck baru buka siang.";
+        [TextArea(2, 4)] public string kotaBuka =
+            "Kota: dekati food truck dan tekan E. Mulai Bekerja untuk berjualan, atau Pulang ke rumah.";
     }
 }

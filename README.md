@@ -11,13 +11,28 @@ Repo ini menggabungkan dua versi Rolling Kitchen dalam satu proyek Unity:
 | Versi | Letak | Scene awal |
 |---|---|---|
 | Lokal (Maulana): Rumah, Pasar, Food Truck, Rekap | `Assets/Scenes`, `Assets/Scripts`, `Assets/Art` | `TitleScreen` |
-| Kota (Parhan, dari Unity Version Control): Home, City, Inside-FoodTruck, Kitchen-POV | `Assets/Parhan/` | `MainMenu` |
+| Kota (Parhan, dari Unity Version Control): Home, City | `Assets/Parhan/` | (dari Rumah) |
 
-- Buka dengan **Unity 6000.6.5f1**.
-- Mainkan dari `Assets/Scenes/TitleScreen.unity`. Tombol **Versi Kota** di menu judul membuka menu utama versi Parhan.
+- Buka dengan **Unity 6000.6.5f1**. Mainkan dari `Assets/Scenes/TitleScreen.unity`.
 - Script Parhan memakai namespace `RollingKitchenParhan` (aslinya `RollingKitchen`) supaya tidak bentrok dengan kelas versi lokal, misalnya `Market` dan `AudioManager`.
-- Kedua versi masih punya sistem sendiri-sendiri (simpanan, uang, resep). Penyatuan sistem belum dilakukan.
 - Active Input Handling diatur ke **Both**, karena versi kota memakai Input lama dan versi lokal memakai Input System.
+
+### Sistem yang sudah disatukan
+
+Inti permainan memakai versi lokal: `GameManager` (uang, hari, fase, target, simpanan), cerita, upgrade, dan memasak QTE huruf. Kota versi Parhan menjadi dunia untuk berjalan:
+
+```
+TitleScreen → Rumah
+Rumah  ─pintu kiri/kanan→ Home (halaman) ─food truck→ City (kota)
+City   ─lapak pasar (pagi saja)→ Pasar ─Selesai Belanja→ City
+City   ─food truck: Mulai Bekerja (siang/malam)→ FoodTruck → Rumah / Rekap
+City   ─food truck: Pulang→ Home ─pintu rumah→ Rumah
+```
+
+- `GameEconomy` (Parhan) meneruskan uang, hari, fase, dan simpanan ke `GameManager` bila ada, jadi HUD kota sama dengan HUD lokal. Bila scene Parhan diuji langsung tanpa `GameManager`, ia memakai datanya sendiri.
+- Menu jeda, panduan, dan musik versi lokal juga aktif di Home dan City. Menu jeda Parhan di kedua scene itu dimatikan.
+- Scene Parhan yang tidak dipakai di alur utama (MainMenu, Inside-Home, Inside-FoodTruck, Kitchen-POV) tetap ada, tapi dimatikan di Build Settings.
+- Belum disatukan: stok bahan versi Parhan (id seperti `BEEF`, `RICE`) dan buku resepnya. Papan "PASAR"/"TRUK" di Rumah masih gambar lama.
 
 ## About
 

@@ -6,6 +6,8 @@ namespace RollingKitchen
     public class Door : Interactable
     {
         [SerializeField] private GameScene target;
+        [Tooltip("Opsional: id PlayerSpawnPoint di scene tujuan (scene versi kota: Home, City).")]
+        [SerializeField] private string spawnId;
         [SerializeField] private string label = "Pintu";
         [SerializeField] private bool openInPagi;
         [SerializeField] private bool openInSiangSore;
@@ -36,7 +38,7 @@ namespace RollingKitchen
 
         public override void Interact()
         {
-            if (IsOpen) SceneLoader.Load(target);
+            if (IsOpen) SceneLoader.Load(target, spawnId);
         }
     }
 }

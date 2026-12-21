@@ -12,6 +12,12 @@ EditorBuildSettings:
     path: Assets/Scenes/Rumah.unity
     guid: b1580f95ea93812458d5187efbba0104
   - enabled: 1
+    path: Assets/Parhan/Scenes/Home.unity
+    guid: 7cb8f38a7f162a64794c33baf340d4ee
+  - enabled: 1
+    path: Assets/Parhan/Scenes/City.unity
+    guid: 197568915edbfbf4ba63fd271571337d
+  - enabled: 1
     path: Assets/Scenes/Pasar.unity
     guid: 84040de9e8eb72a4cb37bd2d341bf349
   - enabled: 1
@@ -20,22 +26,16 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Rekap.unity
     guid: 582bb2b66f026134987f4dcf3ca70b1a
-  - enabled: 1
+  - enabled: 0
     path: Assets/Parhan/Scenes/MainMenu.unity
     guid: e4e6e86bfb6559d4ba077833b9c1e48f
-  - enabled: 1
-    path: Assets/Parhan/Scenes/Home.unity
-    guid: 7cb8f38a7f162a64794c33baf340d4ee
-  - enabled: 1
+  - enabled: 0
     path: Assets/Parhan/Scenes/Inside-Home.unity
     guid: eafdbf4c4862d1341b284d0d64fbb85b
-  - enabled: 1
-    path: Assets/Parhan/Scenes/City.unity
-    guid: 197568915edbfbf4ba63fd271571337d
-  - enabled: 1
+  - enabled: 0
     path: Assets/Parhan/Scenes/Inside-FoodTruck.unity
     guid: 0d4ceda6cbf31b14c8bd5c594d7f0fff
-  - enabled: 1
+  - enabled: 0
     path: Assets/Parhan/Scenes/Kitchen-POV.unity
     guid: 42d9ffd06ee3ef546bb8c087cf219a68
   - enabled: 0

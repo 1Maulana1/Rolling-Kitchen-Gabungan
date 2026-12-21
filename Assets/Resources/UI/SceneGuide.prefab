@@ -68,11 +68,11 @@ MonoBehaviour:
   basiPagiIni: 'Basi dan dibuang pagi ini: {0}.'
   besokBasi: 'Pakai hari ini, besok basi: {0}.'
   bahanDanJumlah: '{0} x{1}'
-  pasar: Dekati lapak dan tekan E untuk belanja. Toko Alat ada di ruko kanan atas. Klik "Selesai Belanja" untuk pulang.
+  pasar: Dekati lapak dan tekan E untuk belanja. Toko Alat ada di ruko kanan atas. Klik "Selesai Belanja" untuk kembali ke kota.
   foodTruck: Seret bahan ke alat > tekan huruf QTE > seret alat ke wadah > seret hidangan ke pelanggan. Kain ke alat kotor. (Klik juga bisa.)
-  rumahPagi: 'Pagi: belanja bahan di Pasar lewat pintu KIRI. Papan target dan buku resep ada di ruang tamu.'
-  rumahSiangSore: 'Siang/Sore: servis ringan di Food Truck lewat pintu KANAN. Kompor di dapur untuk eksperimen resep spesial.'
-  rumahMalam: 'Malam: servis utama di Food Truck (pintu KANAN). Setelahnya hari ditutup dan disimpan.'
+  rumahPagi: 'Pagi: keluar lewat pintu KIRI, bawa food truck ke kota, lalu belanja di lapak pasar. Papan target dan buku resep ada di ruang tamu.'
+  rumahSiangSore: 'Siang/Sore: pintu KANAN ke food truck, lalu di kota pilih Mulai Bekerja. Kompor di dapur untuk eksperimen resep spesial.'
+  rumahMalam: 'Malam: pintu KANAN ke food truck, lalu di kota pilih Mulai Bekerja untuk servis utama. Setelahnya hari ditutup dan disimpan.'
 --- !u!1 &696666888004324459
 GameObject:
   m_ObjectHideFlags: 0
